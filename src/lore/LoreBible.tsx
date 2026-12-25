@@ -640,7 +640,7 @@ function Frontispiece({ flakes, onFlakes, onJump, onRandom, onMascot }: { flakes
         <div className="gb-hum" style={{ borderRadius: "50%", lineHeight: 0 }}><Sigil size={96} spin={true} /></div>
         <div style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ fontFamily: mono, fontSize: 12, color: P.cyan, letterSpacing: 2 }}>{"✦ scripture.console ✦ cuni wizard edition ✦"}</div>
-          <div className="gb-shine gb-glitch" style={{ fontFamily: SERIF, fontSize: 34, lineHeight: "40px", fontWeight: 700 }}>the globdish lore bible</div>
+          <div className="gb-shine gb-glitch" style={{ fontFamily: SERIF, fontSize: 34, lineHeight: "40px", fontWeight: 700 }}>the bunoverse lore bible</div>
           <div style={{ fontFamily: mono, fontSize: 13, color: P.amber }}>{"> unroll --chapter all --lore word-for-word "}<span className="gb-cursor">{"█"}</span></div>
         </div>
         <Mascot onClick={onMascot} />

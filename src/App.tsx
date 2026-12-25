@@ -44,13 +44,13 @@ export default function App() {
     }
     // gdv chapter scrolling is handled by the reader so a shared chapter link lands on the text
     document.title =
-      route.section === "gdv" ? "the gdv bible · the globdish lore bible" : "the globdish lore bible";
+      route.section === "gdv" ? "the gdv bible · the bunoverse lore bible" : "the bunoverse lore bible";
   }, [route]);
 
   return (
     <div className="site-shell">
       <header className="site-switch">
-        <h1>{route.section === "gdv" ? "the gdv bible" : "the globdish lore bible"}</h1>
+        <h1>{route.section === "gdv" ? "the gdv bible" : "the bunoverse lore bible"}</h1>
         <nav aria-label="bible sections">
           <a href={loreHref()} aria-current={route.section === "lore" ? "page" : undefined}>
             the lore bible

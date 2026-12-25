@@ -61,7 +61,7 @@ try {
 
   const loreText = await page.evaluate(() => document.body.innerText);
   for (const needle of [
-    "the globdish lore bible",
+    "the bunoverse lore bible",
     "tod's law is god's law",
     "adults only, start low, never alone, don't mix the bean, binging = chud behavior, kids banned",
     "John 1:14",
