@@ -44,9 +44,9 @@ def source_chapters() -> list[dict]:
 
 
 def delivered_job_chapters() -> list[dict]:
-    """Parse job-24.ts through job-30.ts exactly as delivered, including unicode escapes."""
+    """Parse job-24.ts through job-42.ts exactly as delivered, including unicode escapes."""
     chapters: list[dict] = []
-    for n in range(24, 31):
+    for n in range(24, 43):
         path = JOB_SOURCES / f"job-{n}.ts"
         if not path.exists():
             raise SystemExit(f"missing delivered chapter {path}")
@@ -76,17 +76,18 @@ def daily_from(src: str) -> list:
 
 def main() -> None:
     errors: list[str] = []
-    # genesis 1–job 23 still come from the canvas export; job 24–30 come from the later delivery
+    # genesis 1–job 23 still come from the canvas export; job 24–42 come from the later deliveries
     src_chs = source_chapters() + delivered_job_chapters()
     js_chs = json_chapters()
 
-    if len(src_chs) != 466:
-        errors.append(f"expected 466 source chapters, got {len(src_chs)}")
+    if len(src_chs) != 478:
+        errors.append(f"expected 478 source chapters, got {len(src_chs)}")
     if len(src_chs) != len(js_chs):
         errors.append(f"chapter count source {len(src_chs)} json {len(js_chs)}")
 
     seen = set()
     new_verses = 0
+    later_verses = 0
     for a, b in zip(src_chs, js_chs):
         key = (a["book"], a["ch"])
         if key in seen:
@@ -97,16 +98,20 @@ def main() -> None:
         nums = [v[0] for v in a["verses"]]
         if nums != list(range(1, len(nums) + 1)):
             errors.append(f"missing or out-of-order verses in {key}")
-        if a["book"] == "job" and a["ch"] >= 24:
+        if a["book"] == "job" and 24 <= a["ch"] <= 30:
             new_verses += len(a["verses"])
+        if a["book"] == "job" and a["ch"] >= 31:
+            later_verses += len(a["verses"])
 
     if new_verses != 152:
         errors.append(f"job 24–30 should have 152 verses, got {new_verses}")
+    if later_verses != 351:
+        errors.append(f"job 31–42 should have 351 verses, got {later_verses}")
 
     if src_chs[0]["book"] != "genesis" or src_chs[0]["ch"] != 1:
         errors.append("first chapter is not genesis 1")
-    if src_chs[-1]["book"] != "job" or src_chs[-1]["ch"] != 30:
-        errors.append("last chapter is not job 30")
+    if src_chs[-1]["book"] != "job" or src_chs[-1]["ch"] != 42:
+        errors.append("last chapter is not job 42")
 
     orig = unwrap(EXPORT / "main-lore-bible.txt")
     lore = (ROOT / "src/lore/LoreBible.tsx").read_text(encoding="utf-8")
@@ -166,15 +171,15 @@ def main() -> None:
     index = json.loads((ROOT / "public/gdv-bible/index.json").read_text(encoding="utf-8"))
     if index["chapterCount"] != len(src_chs):
         errors.append("index chapterCount mismatch")
-    if index.get("coverage") != "genesis 1 through job 30":
-        errors.append("index coverage is not genesis 1 through job 30")
-    if index.get("incoming") != "job 31 through revelation":
-        errors.append("index incoming is not job 31 through revelation")
-    if index.get("last") != {"book": "job", "ch": 30}:
-        errors.append("index last chapter is not job 30")
+    if index.get("coverage") != "genesis 1 through job 42":
+        errors.append("index coverage is not genesis 1 through job 42")
+    if index.get("incoming") != "psalms through revelation":
+        errors.append("index incoming is not psalms through revelation")
+    if index.get("last") != {"book": "job", "ch": 42}:
+        errors.append("index last chapter is not job 42")
     job_meta = next((b for b in index["books"] if b["slug"] == "job"), None)
-    if not job_meta or job_meta["chapters"] != list(range(1, 31)):
-        errors.append("index job chapters are not 1 through 30")
+    if not job_meta or job_meta["chapters"] != list(range(1, 43)):
+        errors.append("index job chapters are not 1 through 42")
 
     if errors:
         print("VERIFY FAILED")
@@ -183,7 +188,7 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–job 30, "
+        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–job 42, "
         f"{len(daily_lore)} daily verses, zero duplicates, zero missing verses"
     )
 
