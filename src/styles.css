@@ -228,6 +228,46 @@ a { color: var(--wine); }
   color: var(--roast);
 }
 
+/* pip's ribbon: a small place-marker that does not touch the canon text */
+.pip-bookmark {
+  position: sticky;
+  bottom: 10px;
+  z-index: 25;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 12px auto 0;
+  padding: 8px 10px;
+  background: rgba(28, 18, 10, 0.94);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+}
+
+.pip-bookmark button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgba(28, 18, 10, 0.9);
+  color: var(--gold2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pip-bookmark button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pip-bookmark span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--gold2);
+}
+
 @media (max-width: 640px) {
   .site-shell { padding: 8px; }
   .site-switch { border-radius: 12px; }

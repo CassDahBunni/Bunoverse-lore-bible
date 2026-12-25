@@ -3,8 +3,26 @@ import { LoreBible } from "./lore/LoreBible";
 import { GdvBible } from "./gdv/GdvBible";
 import { gdvHref, loreHref, parseHash, type Route } from "./route";
 
+const BOOKMARK_KEY = "pip-bookmark";
+
+type Bookmark = { hash: string; y: number };
+
+function readBookmark(): Bookmark | null {
+  try {
+    const raw = localStorage.getItem(BOOKMARK_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Bookmark;
+    if (!parsed || typeof parsed.hash !== "string" || typeof parsed.y !== "number") return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+  const [bookmark, setBookmark] = useState<Bookmark | null>(() => readBookmark());
+  const [bookmarkNote, setBookmarkNote] = useState<string>("");
 
   useEffect(() => {
     const onHash = () => setRoute(parseHash(window.location.hash));
@@ -45,6 +63,32 @@ export default function App() {
       <main className="site-main">
         {route.section === "gdv" ? <GdvBible route={route} /> : <LoreBible />}
       </main>
+      <div className="pip-bookmark">
+        <button
+          type="button"
+          onClick={() => {
+            const next = { hash: window.location.hash || loreHref(), y: window.scrollY };
+            localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next));
+            setBookmark(next);
+            setBookmarkNote("pip tucked a ribbon in this page");
+          }}
+        >
+          tuck a ribbon
+        </button>
+        <button
+          type="button"
+          disabled={!bookmark}
+          onClick={() => {
+            if (!bookmark) return;
+            if (window.location.hash !== bookmark.hash) window.location.hash = bookmark.hash;
+            window.setTimeout(() => window.scrollTo({ top: bookmark.y, behavior: "smooth" }), 80);
+            setBookmarkNote("back to the ribbon");
+          }}
+        >
+          find the ribbon
+        </button>
+        {bookmarkNote ? <span>{bookmarkNote}</span> : null}
+      </div>
     </div>
   );
 }
