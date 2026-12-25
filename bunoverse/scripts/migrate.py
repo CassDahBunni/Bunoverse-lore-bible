@@ -315,11 +315,11 @@ def migrate_gdv() -> None:
 
     index = {
         "title": "the gdv bible",
-        "coverage": "genesis 1 through job 23",
+        "coverage": "genesis 1 through job 30",
         "chapterCount": len(chapters),
         "first": {"book": chapters[0]["book"], "ch": chapters[0]["ch"]},
         "last": {"book": chapters[-1]["book"], "ch": chapters[-1]["ch"]},
-        "incoming": "job 24 through revelation",
+        "incoming": "job 31 through revelation",
         "books": books,
     }
     (GDV_DIR / "index.json").write_text(

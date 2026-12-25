@@ -1,16 +1,16 @@
 {
   "title": "the gdv bible",
-  "coverage": "genesis 1 through job 23",
-  "chapterCount": 459,
+  "coverage": "genesis 1 through job 30",
+  "chapterCount": 466,
   "first": {
     "book": "genesis",
     "ch": 1
   },
   "last": {
     "book": "job",
-    "ch": 23
+    "ch": 30
   },
-  "incoming": "job 24 through revelation",
+  "incoming": "job 31 through revelation",
   "books": [
     {
       "book": "genesis",
@@ -593,7 +593,14 @@
         20,
         21,
         22,
-        23
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
       ],
       "file": "job.json"
     }

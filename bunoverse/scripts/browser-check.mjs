@@ -96,12 +96,25 @@ try {
   await page.waitForFunction(() => document.body.innerText.includes("in the beginning, before the hutch"));
 
   const gdvText = await page.evaluate(() => document.body.innerText);
-  if (!gdvText.includes("job 24 through revelation")) {
+  if (!gdvText.includes("job 31 through revelation")) {
     fail("gdv status banner missing incoming note");
   }
+  if (!gdvText.includes("466 chapters")) {
+    fail("gdv status banner missing chapter count");
+  }
+  if (!gdvText.includes("genesis 1 through job 30")) {
+    fail("gdv status banner missing coverage range");
+  }
 
-  await page.goto(BASE + "/#/gdv/job/23", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.body.innerText.includes("job 23"));
+  await page.goto(BASE + "/#/gdv/job/30", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("job 30"));
+  const job30 = await page.evaluate(() => document.body.innerText);
+  if (!job30.includes("chapter 30 closes in minor key")) {
+    fail("job 30 last hutch note missing");
+  }
+  if (!job30.includes("job 31 incoming")) {
+    fail("job 30 missing incoming next button");
+  }
 
   await page.click('input[aria-label="search the gdv bible"]');
   await page.type('input[aria-label="search the gdv bible"]', "hutch");
