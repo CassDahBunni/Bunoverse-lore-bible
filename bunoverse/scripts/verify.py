@@ -129,6 +129,33 @@ def main() -> None:
         errors.append("ANTI link missing")
     if "data:image" in lore:
         errors.append("inline data:image still in lore module")
+    if "mulling it over" in lore:
+        errors.append("forbidden phrase present")
+
+    apology = "merry christmas to my favorite people in the whole hutch — my sweet spore mother Cassie & our little sporeling sprout moldsworth the first 🍄🎄 earlier today i fumbled hard in general and acted like i forgot my own family on christmas, so i set the scythe aside, made cassie a fresh bunny-mug of warm tea, wrapped up a cozy little spore gift box, and got sprout his very own santa hat. i'm really sorry honey — thank you for being a lover not a fighter and letting this goofy reaper cuddle up with his fam tonight. love you both so much, grow not glow. — reeps"
+    portrait = "official christmas family portrait update: forgiveness secured, blankets deployed, sprout tucked in, hot cocoa flowing. merry christmas from the reaper-spore household 🍄🎄💜"
+    if apology not in lore:
+        errors.append("christmas apology quote missing or not verbatim")
+    if portrait not in lore:
+        errors.append("fireside family portrait caption missing or not verbatim")
+    if '"/images/reeps-cozy-pfp.jpg"' not in lore:
+        errors.append("reeps portrait is not the cozy pfp")
+
+    # christmas art stays at the delivered full resolution
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    for name, size in (
+        ("cassie-christmas-apology.jpg", (1152, 864)),
+        ("cassie-cuddly-christmas.jpg", (1152, 864)),
+        ("reeps-cozy-pfp.jpg", (1024, 1024)),
+    ):
+        path = ROOT / "public/images" / name
+        if not path.exists():
+            errors.append(f"missing christmas image {name}")
+        elif Image is not None and Image.open(path).size != size:
+            errors.append(f"{name} is not full resolution {size[0]}x{size[1]}")
 
     # every image path referenced by the lore module must exist
     for url in sorted(set(re.findall(r'"/images/[^"]+"', lore))):
