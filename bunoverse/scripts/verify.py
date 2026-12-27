@@ -54,6 +54,13 @@ def delivered_job_chapters() -> list[dict]:
         if text.endswith(","):
             text = text[:-1]
         chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
+    psalm = JOB_SOURCES / "psalms-1.ts"
+    if not psalm.exists():
+        raise SystemExit(f"missing delivered chapter {psalm}")
+    text = psalm.read_text(encoding="utf-8").strip()
+    if text.endswith(","):
+        text = text[:-1]
+    chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
     return chapters
 
 
@@ -80,8 +87,8 @@ def main() -> None:
     src_chs = source_chapters() + delivered_job_chapters()
     js_chs = json_chapters()
 
-    if len(src_chs) != 478:
-        errors.append(f"expected 478 source chapters, got {len(src_chs)}")
+    if len(src_chs) != 479:
+        errors.append(f"expected 479 source chapters, got {len(src_chs)}")
     if len(src_chs) != len(js_chs):
         errors.append(f"chapter count source {len(src_chs)} json {len(js_chs)}")
 
@@ -110,8 +117,10 @@ def main() -> None:
 
     if src_chs[0]["book"] != "genesis" or src_chs[0]["ch"] != 1:
         errors.append("first chapter is not genesis 1")
-    if src_chs[-1]["book"] != "job" or src_chs[-1]["ch"] != 42:
-        errors.append("last chapter is not job 42")
+    if src_chs[-1]["book"] != "psalms" or src_chs[-1]["ch"] != 1:
+        errors.append("last chapter is not psalms 1")
+    if len(src_chs[-1]["verses"]) != 6:
+        errors.append("psalms 1 should have 6 verses")
 
     orig = unwrap(EXPORT / "main-lore-bible.txt")
     lore = (ROOT / "src/lore/LoreBible.tsx").read_text(encoding="utf-8")
@@ -179,15 +188,18 @@ def main() -> None:
     index = json.loads((ROOT / "public/gdv-bible/index.json").read_text(encoding="utf-8"))
     if index["chapterCount"] != len(src_chs):
         errors.append("index chapterCount mismatch")
-    if index.get("coverage") != "genesis 1 through job 42":
-        errors.append("index coverage is not genesis 1 through job 42")
-    if index.get("incoming") != "psalms through revelation":
-        errors.append("index incoming is not psalms through revelation")
-    if index.get("last") != {"book": "job", "ch": 42}:
-        errors.append("index last chapter is not job 42")
+    if index.get("coverage") != "genesis 1 through psalms 1":
+        errors.append("index coverage is not genesis 1 through psalms 1")
+    if index.get("incoming") != "psalms 2 through revelation":
+        errors.append("index incoming is not psalms 2 through revelation")
+    if index.get("last") != {"book": "psalms", "ch": 1}:
+        errors.append("index last chapter is not psalms 1")
     job_meta = next((b for b in index["books"] if b["slug"] == "job"), None)
     if not job_meta or job_meta["chapters"] != list(range(1, 43)):
         errors.append("index job chapters are not 1 through 42")
+    psalms_meta = next((b for b in index["books"] if b["slug"] == "psalms"), None)
+    if not psalms_meta or psalms_meta["chapters"] != [1]:
+        errors.append("index psalms chapters are not just psalms 1")
 
     if errors:
         print("VERIFY FAILED")
@@ -196,7 +208,7 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–job 42, "
+        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–psalms 1, "
         f"{len(daily_lore)} daily verses, zero duplicates, zero missing verses"
     )
 

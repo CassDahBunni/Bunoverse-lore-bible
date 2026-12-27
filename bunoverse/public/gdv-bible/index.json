@@ -1,16 +1,16 @@
 {
   "title": "the gdv bible",
-  "coverage": "genesis 1 through job 42",
-  "chapterCount": 478,
+  "coverage": "genesis 1 through psalms 1",
+  "chapterCount": 479,
   "first": {
     "book": "genesis",
     "ch": 1
   },
   "last": {
-    "book": "job",
-    "ch": 42
+    "book": "psalms",
+    "ch": 1
   },
-  "incoming": "psalms through revelation",
+  "incoming": "psalms 2 through revelation",
   "books": [
     {
       "book": "genesis",
@@ -615,6 +615,14 @@
         42
       ],
       "file": "job.json"
+    },
+    {
+      "book": "psalms",
+      "slug": "psalms",
+      "chapters": [
+        1
+      ],
+      "file": "psalms.json"
     }
   ]
 }

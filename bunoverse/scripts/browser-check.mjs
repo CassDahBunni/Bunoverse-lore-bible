@@ -97,24 +97,24 @@ try {
   await page.waitForFunction(() => document.body.innerText.includes("in the beginning, before the hutch"));
 
   const gdvText = await page.evaluate(() => document.body.innerText);
-  if (!gdvText.includes("psalms through revelation")) {
+  if (!gdvText.includes("psalms 2 through revelation")) {
     fail("gdv status banner missing incoming note");
   }
-  if (!gdvText.includes("478 chapters")) {
+  if (!gdvText.includes("479 chapters")) {
     fail("gdv status banner missing chapter count");
   }
-  if (!gdvText.includes("genesis 1 through job 42")) {
+  if (!gdvText.includes("genesis 1 through psalms 1")) {
     fail("gdv status banner missing coverage range");
   }
 
-  await page.goto(BASE + "/#/gdv/job/42", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.body.innerText.includes("job 42"));
-  const job42 = await page.evaluate(() => document.body.innerText);
-  if (!job42.includes("book of job: COMPLETE! 42/42 chapters.")) {
-    fail("job 42 last hutch note missing");
+  await page.goto(BASE + "/#/gdv/psalms/1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("psalms 1"));
+  const psalms1 = await page.evaluate(() => document.body.innerText);
+  if (!psalms1.includes("and thus endeth psalm 1")) {
+    fail("psalms 1 last hutch note missing");
   }
-  if (!job42.includes("psalm 1 incoming")) {
-    fail("job 42 missing incoming next button");
+  if (!psalms1.includes("psalm 2 incoming")) {
+    fail("psalms 1 missing incoming next button");
   }
 
   await page.click('input[aria-label="search the gdv bible"]');
