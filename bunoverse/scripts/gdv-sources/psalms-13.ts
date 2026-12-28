@@ -1,0 +1,9 @@
+
+  { book: "psalms", ch: 13, by: "written by daily-verse", verses: [
+    [1,"How long wilt thou forget me, O LORD? for ever? how long wilt thou hide thy face from me?","how long wilt thou forget me, o LORD? for ever? how long wilt thou hide thy face from me? the mold bun counted the days on the wall and ran out of wall.","the wall is full of tally marks."],
+    [2,"How long shall I take counsel in my soul, having sorrow in my heart daily? how long shall mine enemy be exalted over me?","how long shall i take counsel in my soul, having sorrow in my heart daily? how long shall mine enemy be exalted over me, strutting about with a basket of leaves that were never his?","daily sorrow, daily strutting. one of them ends."],
+    [3,"Consider and hear me, O LORD my God: lighten mine eyes, lest I sleep the sleep of death;","consider and hear me, o LORD my god: lighten mine eyes, lest i sleep the sleep of death; light them like the little lamp sprout leaveth on for the houseplants.","sprout's lamp stays on."],
+    [4,"Lest mine enemy say, I have prevailed against him; and those that trouble me rejoice when I am moved.","lest mine enemy say, i have prevailed against him; and those that trouble me rejoice when i am moved, throwing a party the fork union would gladly cater.","no party. not today."],
+    [5,"But I have trusted in thy mercy; my heart shall rejoice in thy salvation.","but i have trusted in thy mercy; my heart shall rejoice in thy salvation, and the bathrobe duck splash happily in agreement.","splash of agreement."],
+    [6,"I will sing unto the LORD, because he hath dealt bountifully with me.","i will sing unto the LORD, because he hath dealt bountifully with me, bountifully as a cuni jar filled to the lid and then a little more.","the lid barely closes. good."],
+  ] },

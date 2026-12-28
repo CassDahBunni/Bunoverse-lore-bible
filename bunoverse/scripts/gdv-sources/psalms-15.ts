@@ -1,0 +1,8 @@
+
+  { book: "psalms", ch: 15, by: "written by daily-verse", verses: [
+    [1,"LORD, who shall abide in thy tabernacle? who shall dwell in thy holy hill?","LORD, who shall abide in thy tabernacle? who shall dwell in thy holy hill? who gets the guest room on the holy hill, and is there a paw-wiping mat?","guest list: strict."],
+    [2,"He that walketh uprightly, and worketh righteousness, and speaketh the truth in his heart.","he that walketh uprightly, and worketh righteousness, and speaketh the truth in his heart, even when nobody at the halo hutch is listening.","truth in the heart, not just the mouth."],
+    [3,"He that backbiteth not with his tongue, nor doeth evil to his neighbour, nor taketh up a reproach against his neighbour.","he that backbiteth not with his tongue, nor doeth evil to his neighbour, nor taketh up a reproach against his neighbour, and never repeats the gossip the frogs spread by the pond.","frog gossip: not repeated."],
+    [4,"In whose eyes a vile person is contemned; but he honoureth them that fear the LORD. He that sweareth to his own hurt, and changeth not.","in whose eyes a vile person is contemned; but he honoureth them that fear the LORD. he that sweareth to his own hurt, and changeth not, keeping his promise even when it costs him his last cuni.","a promise kept, cuni lost, honor kept."],
+    [5,"He that putteth not out his money to usury, nor taketh reward against the innocent. He that doeth these things shall never be moved.","he that putteth not out his money to usury, nor taketh reward against the innocent. he that doeth these things shall never be moved, steady as tod's law when tod has made up his mind.","tod's mind: made up."],
+  ] },

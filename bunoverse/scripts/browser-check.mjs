@@ -97,24 +97,24 @@ try {
   await page.waitForFunction(() => document.body.innerText.includes("in the beginning, before the hutch"));
 
   const gdvText = await page.evaluate(() => document.body.innerText);
-  if (!gdvText.includes("psalms 11 through revelation")) {
+  if (!gdvText.includes("psalms 42 through revelation")) {
     fail("gdv status banner missing incoming note");
   }
-  if (!gdvText.includes("488 chapters")) {
+  if (!gdvText.includes("519 chapters")) {
     fail("gdv status banner missing chapter count");
   }
-  if (!gdvText.includes("genesis 1 through psalms 10")) {
+  if (!gdvText.includes("genesis 1 through psalms 41")) {
     fail("gdv status banner missing coverage range");
   }
 
-  await page.goto(BASE + "/#/gdv/psalms/10", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.body.innerText.includes("psalms 10"));
-  const psalms10 = await page.evaluate(() => document.body.innerText);
-  if (!psalms10.includes("and so the oppressed walk home, unlooked-over.")) {
-    fail("psalms 10 last hutch note missing");
+  await page.goto(BASE + "/#/gdv/psalms/41", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("psalms 41"));
+  const psalms41 = await page.evaluate(() => document.body.innerText);
+  if (!psalms41.includes("book 1 of the psalms complete: 41/150.")) {
+    fail("psalms 41 last hutch note missing");
   }
-  if (!psalms10.includes("psalm 11 incoming")) {
-    fail("psalms 10 missing incoming next button");
+  if (!psalms41.includes("psalm 42 incoming")) {
+    fail("psalms 41 missing incoming next button");
   }
 
   await page.click('input[aria-label="search the gdv bible"]');
