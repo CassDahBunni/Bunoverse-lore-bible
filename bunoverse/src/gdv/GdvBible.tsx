@@ -47,6 +47,9 @@ const BOOK_ALIAS: Record<string, string> = {
   prov: "proverbs",
   prv: "proverbs",
   pr: "proverbs",
+  eccl: "ecclesiastes",
+  ecc: "ecclesiastes",
+  ecclesiastes: "ecclesiastes",
 };
 
 function resolveBook(index: IndexFile, raw: string): BookMeta | undefined {
@@ -151,7 +154,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
         openChapter(found.slug, Number(m[2]));
         return;
       }
-      setJumpError("couldn't find that chapter. try genesis 1, 1 sam 5, or proverbs 31");
+      setJumpError("couldn't find that chapter. try genesis 1, 1 sam 5, or ecclesiastes 1");
       return;
     }
     const bookOnly = resolveBook(index, q);
@@ -235,7 +238,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
             onKeyDown={(e) => {
               if (e.key === "Enter") onJump();
             }}
-            placeholder="jump: genesis 1 or proverbs 31"
+            placeholder="jump: genesis 1 or ecclesiastes 1"
             aria-label="jump to book and chapter"
           />
           <button type="button" onClick={onJump}>jump</button>
@@ -256,7 +259,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
       {searched && !searching && (
         <div className="gdv-panel">
           <div className="gdv-status">
-            {hits.length === 0 ? "no hits in genesis 1 through proverbs 31" : `${hits.length} hit${hits.length === 1 ? "" : "s"} (first 40)`}
+            {hits.length === 0 ? "no hits in genesis 1 through ecclesiastes 1" : `${hits.length} hit${hits.length === 1 ? "" : "s"} (first 40)`}
           </div>
           {hits.map((h) => (
             <button
@@ -308,7 +311,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
           {prev ? `← ${prev.book} ${prev.ch}` : "← start"}
         </button>
         <button type="button" disabled={!next} onClick={() => next && openChapter(next.slug, next.ch)}>
-          {next ? `${next.book} ${next.ch} →` : "ecclesiastes 1 incoming →"}
+          {next ? `${next.book} ${next.ch} →` : "ecclesiastes 2 incoming →"}
         </button>
       </div>
 
@@ -337,7 +340,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
           {prev ? `← ${prev.book} ${prev.ch}` : "← start"}
         </button>
         <button type="button" disabled={!next} onClick={() => next && openChapter(next.slug, next.ch)}>
-          {next ? `${next.book} ${next.ch} →` : "ecclesiastes 1 incoming →"}
+          {next ? `${next.book} ${next.ch} →` : "ecclesiastes 2 incoming →"}
         </button>
       </div>
     </div>

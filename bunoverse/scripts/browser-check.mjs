@@ -97,13 +97,13 @@ try {
   await page.waitForFunction(() => document.body.innerText.includes("in the beginning, before the hutch"));
 
   const gdvText = await page.evaluate(() => document.body.innerText);
-  if (!gdvText.includes("ecclesiastes 1 through revelation")) {
+  if (!gdvText.includes("ecclesiastes 2 through revelation")) {
     fail("gdv status banner missing incoming note");
   }
-  if (!gdvText.includes("659 / 1,189 chapters")) {
+  if (!gdvText.includes("660 / 1,189 chapters")) {
     fail("gdv status banner missing chapter count");
   }
-  if (!gdvText.includes("genesis 1 through proverbs 31")) {
+  if (!gdvText.includes("genesis 1 through ecclesiastes 1")) {
     fail("gdv status banner missing coverage range");
   }
 
@@ -130,8 +130,24 @@ try {
   await page.goto(BASE + "/#/gdv/proverbs/31", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.innerText.includes("proverbs 31"));
   const proverbs31 = await page.evaluate(() => document.body.innerText);
-  if (!proverbs31.includes("ecclesiastes 1 incoming")) {
-    fail("proverbs 31 missing incoming next button");
+  if (!proverbs31.includes("ecclesiastes 1 →")) {
+    fail("proverbs 31 missing next button to ecclesiastes 1");
+  }
+
+  await page.goto(BASE + "/#/gdv/ecclesiastes/1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("ecclesiastes 1"));
+  const ecclesiastes1 = await page.evaluate(() => document.body.innerText);
+  if (!ecclesiastes1.includes("the words of the preacher, the son of david, king in jerusalem")) {
+    fail("ecclesiastes 1 gdv text missing");
+  }
+  if (!ecclesiastes1.includes("the cuni supply % is still 41")) {
+    fail("ecclesiastes 1 cuni line missing");
+  }
+  if (!ecclesiastes1.includes("← proverbs 31")) {
+    fail("ecclesiastes 1 missing previous button to proverbs 31");
+  }
+  if (!ecclesiastes1.includes("ecclesiastes 2 incoming")) {
+    fail("ecclesiastes 1 missing incoming next button");
   }
 
   await page.click('input[aria-label="search the gdv bible"]');
@@ -168,7 +184,7 @@ try {
   ]) {
     if (!outerHome.includes(needle)) fail("outer scrolls home missing: " + needle);
   }
-  if (outerHome.includes("659 / 1,189 chapters") && outerHome.includes("currently covers genesis 1 through proverbs 31")) {
+  if (outerHome.includes("currently covers genesis 1 through ecclesiastes 1")) {
     fail("outer scrolls page mixed in the canon coverage banner");
   }
 

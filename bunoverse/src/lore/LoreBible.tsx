@@ -1131,7 +1131,7 @@ export function LoreBible() {
       </Chapter>
       <Chapter title="9. the gdv bible" id="gdv-bible">
         <BeanRule />
-        <Note tone="info" lead="moved house">{"the gdv bible got too thicc for one page. it lives here now: genesis 1 through proverbs 31, kjv base, line by line, text only. "}<a href="#/gdv/genesis/1" style={{ color: P.wine, fontWeight: 700 }}>{"open the gdv bible →"}</a>{" · "}<a href="#/gdv/deuteronomy/31" style={{ color: P.wine, fontWeight: 700 }}>{"part 2 →"}</a>{" · "}<a href="#/gdv/1-chronicles/21" style={{ color: P.wine, fontWeight: 700 }}>{"part 3 →"}</a></Note>
+        <Note tone="info" lead="moved house">{"the gdv bible got too thicc for one page. it lives here now: genesis 1 through ecclesiastes 1, kjv base, line by line, text only. "}<a href="#/gdv/genesis/1" style={{ color: P.wine, fontWeight: 700 }}>{"open the gdv bible →"}</a>{" · "}<a href="#/gdv/deuteronomy/31" style={{ color: P.wine, fontWeight: 700 }}>{"part 2 →"}</a>{" · "}<a href="#/gdv/1-chronicles/21" style={{ color: P.wine, fontWeight: 700 }}>{"part 3 →"}</a></Note>
       </Chapter>
       </Tome>
       {profile >= 0 && <ProfileModal i={profile} onClose={() => setProfile(-1)} onStep={(d: number) => setProfile((profile + d + chars.length) % chars.length)} />}

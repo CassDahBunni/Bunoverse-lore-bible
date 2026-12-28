@@ -1,16 +1,16 @@
 {
   "title": "the gdv bible",
-  "coverage": "genesis 1 through proverbs 31",
-  "chapterCount": 659,
+  "coverage": "genesis 1 through ecclesiastes 1",
+  "chapterCount": 660,
   "first": {
     "book": "genesis",
     "ch": 1
   },
   "last": {
-    "book": "proverbs",
-    "ch": 31
+    "book": "ecclesiastes",
+    "ch": 1
   },
-  "incoming": "ecclesiastes 1 through revelation",
+  "incoming": "ecclesiastes 2 through revelation",
   "books": [
     {
       "book": "genesis",
@@ -810,6 +810,14 @@
         31
       ],
       "file": "proverbs.json"
+    },
+    {
+      "book": "ecclesiastes",
+      "slug": "ecclesiastes",
+      "chapters": [
+        1
+      ],
+      "file": "ecclesiastes.json"
     }
   ]
 }
