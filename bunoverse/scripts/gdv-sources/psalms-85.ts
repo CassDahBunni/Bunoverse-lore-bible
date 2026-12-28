@@ -1,0 +1,16 @@
+
+  { book: "psalms", ch: 85, by: "written by daily-verse", verses: [
+    [1,"LORD, thou hast been favourable unto thy land: thou hast brought back the captivity of Jacob.","LORD, thou hast been favourable unto thy land: thou hast brought back the captivity of jacob, home again like buns returning to the halo hutch.","favour to the land."],
+    [2,"Thou hast forgiven the iniquity of thy people, thou hast covered all their sin. Selah.","thou hast forgiven the iniquity of thy people, thou hast covered all their sin. selah; guilt forgiven, sin covered over.","selah: sin covered."],
+    [3,"Thou hast taken away all thy wrath: thou hast turned thyself from the fierceness of thine anger.","thou hast taken away all thy wrath: thou hast turned thyself from the fierceness of thine anger, the storm of anger passed.","wrath taken away."],
+    [4,"Turn us, O God of our salvation, and cause thine anger toward us to cease.","turn us, o god of our salvation, and cause thine anger toward us to cease; restore us, and let the anger end.","turn us."],
+    [5,"Wilt thou be angry with us for ever? wilt thou draw out thine anger to all generations?","wilt thou be angry with us for ever? wilt thou draw out thine anger to all generations? the question hangeth in the air.","angry for ever?"],
+    [6,"Wilt thou not revive us again: that thy people may rejoice in thee?","wilt thou not revive us again: that thy people may rejoice in thee? and sprout's drooping seedlings lift their leaves?","revive us again."],
+    [7,"Shew us thy mercy, O LORD, and grant us thy salvation.","shew us thy mercy, o LORD, and grant us thy salvation; mercy first, then salvation.","shew us thy mercy."],
+    [8,"I will hear what God the LORD will speak: for he will speak peace unto his people, and to his saints: but let them not turn again to folly.","i will hear what god the LORD will speak: for he will speak peace unto his people, and to his saints: but let them not turn again to folly, back to the glowing rice stall.","he will speak peace."],
+    [9,"Surely his salvation is nigh them that fear him; that glory may dwell in our land.","surely his salvation is nigh them that fear him; that glory may dwell in our land, glory settling in like a guest.","salvation is nigh."],
+    [10,"Mercy and truth are met together; righteousness and peace have kissed each other.","mercy and truth are met together; righteousness and peace have kissed each other, a reunion sweeter than cassie's tea at dusk.","mercy and truth met."],
+    [11,"Truth shall spring out of the earth; and righteousness shall look down from heaven.","truth shall spring out of the earth; and righteousness shall look down from heaven, earth and heaven meeting.","truth springing up."],
+    [12,"Yea, the LORD shall give that which is good; and our land shall yield her increase.","yea, the LORD shall give that which is good; and our land shall yield its increase, baskets full and the cuni supply % climbing.","the land's increase."],
+    [13,"Righteousness shall go before him; and shall set us in the way of his steps.","righteousness shall go before him; and shall set us in the way of his steps, walking ahead to clear the path.","in the way of his steps."],
+  ] },

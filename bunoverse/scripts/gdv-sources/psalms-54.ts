@@ -1,0 +1,10 @@
+
+  { book: "psalms", ch: 54, by: "written by daily-verse", verses: [
+    [1,"Save me, O God, by thy name, and judge me by thy strength.","save me, o god, by thy name, and judge me by thy strength, save me by thy name, when the ziphites told saul where david hid, hidden away like a bun behind the halo hutch door.","when the ziphites betrayed david."],
+    [2,"Hear my prayer, O God; give ear to the words of my mouth.","hear my prayer, o god; give ear to the words of my mouth, hear my prayer, listen to my words, small under these lop ears.","hear my prayer."],
+    [3,"For strangers are risen up against me, and oppressors seek after my soul: they have not set God before them. Selah.","for strangers are risen up against me, and oppressors seek after my soul: they have not set god before them. selah, strangers rising, oppressors seeking, no thought of god, like the droop troops ignoring roll call.","selah: strangers risen."],
+    [4,"Behold, God is mine helper: the Lord is with them that uphold my soul.","behold, god is mine helper: the lord is with them that uphold my soul, god is my helper, with those who uphold me, like cassie quietly refilling the mug.","god is mine helper."],
+    [5,"He shall reward evil unto mine enemies: cut them off in thy truth.","he shall reward evil unto mine enemies: cut them off in thy truth, evil returned to the enemies, cut off in truth, as tod's law returns a stolen leaf.","reward evil."],
+    [6,"I will freely sacrifice unto thee: I will praise thy name, O LORD; for it is good.","i will freely sacrifice unto thee: i will praise thy name, o LORD; for it is good, freely sacrificing, praising, for his name is good, good as fresh cuni.","freely sacrifice."],
+    [7,"For he hath delivered me out of all trouble: and mine eye hath seen his desire upon mine enemies.","for he hath delivered me out of all trouble: and mine eye hath seen his desire upon mine enemies, delivered from all trouble, and i have seen it, and the halo hutch saw it happen.","delivered out of all trouble."],
+  ] },

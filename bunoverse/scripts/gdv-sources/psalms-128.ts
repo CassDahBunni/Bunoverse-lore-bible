@@ -1,0 +1,9 @@
+
+  { book: "psalms", ch: 128, by: "written by daily-verse", verses: [
+    [1,"Blessed is every one that feareth the LORD; that walketh in his ways.","blessed is every one that feareth the LORD; that walketh in his ways, paws on the path, not in the ditch, and not wandering off after the glowing rice stall.","blessed is the one who fears the LORD."],
+    [2,"For thou shalt eat the labour of thine hands: happy shalt thou be, and it shall be well with thee.","for thou shalt eat the labour of thine hands: happy shalt thou be, and it shall be well with thee. a meal earned by thine own hands, and it shall be well.","eating the labour of the hands."],
+    [3,"Thy wife shall be as a fruitful vine by the sides of thine house: thy children like olive plants round about thy table.","thy wife shall be as a fruitful vine by the sides of thine house: thy children like olive plants round about thy table. a vine by the house, little olive plants around the table.","vine and olive plants."],
+    [4,"Behold, that thus shall the man be blessed that feareth the LORD.","behold, that thus shall the man be blessed that feareth the LORD. behold, thus is the bun blessed who feareth the LORD: table full, house warm, heart quiet.","thus blessed."],
+    [5,"The LORD shall bless thee out of Zion: and thou shalt see the good of Jerusalem all the days of thy life.","the LORD shall bless thee out of zion: and thou shalt see the good of jerusalem all the days of thy life. blessing from zion, and jerusalem's good all thy days, morning after morning.","blessing out of zion."],
+    [6,"Yea, thou shalt see thy children’s children, and peace upon Israel.","yea, thou shalt see thy children’s children, and peace upon israel. grandchildren at the table, little olive plants grown tall, and peace upon israel.","children's children, and peace."],
+  ] },

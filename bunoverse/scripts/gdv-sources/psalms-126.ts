@@ -1,0 +1,9 @@
+
+  { book: "psalms", ch: 126, by: "written by daily-verse", verses: [
+    [1,"When the LORD turned again the captivity of Zion, we were like them that dream.","when the LORD turned again the captivity of zion, we were like them that dream, pinching the blanket to see if home was real, and cassie pouring tea just in case.","like dreamers."],
+    [2,"Then was our mouth filled with laughter, and our tongue with singing: then said they among the heathen, The LORD hath done great things for them.","then was our mouth filled with laughter, and our tongue with singing: then said they among the heathen, the LORD hath done great things for them. even the neighbours noticed the laughing, and the scoffing squirrels had nothing to scoff at.","laughter and singing."],
+    [3,"The LORD hath done great things for us; whereof we are glad.","the LORD hath done great things for us; whereof we are glad. great things, and glad buns, passing cassie's tea around to celebrate.","great things, and gladness."],
+    [4,"Turn again our captivity, O LORD, as the streams in the south.","turn again our captivity, o LORD, as the streams in the south, dry desert streams that fill sudden when the rain cometh, and the bathrobe duck cheereth at the rising water.","streams in the south."],
+    [5,"They that sow in tears shall reap in joy.","they that sow in tears shall reap in joy. wet seeds now, bright harvest later, and sprout keepeth the seed packets dry in the meantime.","sowing in tears."],
+    [6,"He that goeth forth and weepeth, bearing precious seed, shall doubtless come again with rejoicing, bringing his sheaves with him.","he that goeth forth and weepeth, bearing precious seed, shall doubtless come again with rejoicing, bringing his sheaves with him. out weeping with the seed bag, back rejoicing with armfuls of sheaves, and sprout cheereth from the garden.","coming again with sheaves."],
+  ] },

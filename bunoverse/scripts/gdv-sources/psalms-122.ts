@@ -1,0 +1,12 @@
+
+  { book: "psalms", ch: 122, by: "written by daily-verse", verses: [
+    [1,"I was glad when they said unto me, Let us go into the house of the LORD.","i was glad when they said unto me, let us go into the house of the LORD. glad as a bun when cassie calleth everyone in for fresh tea.","gladness at the invitation."],
+    [2,"Our feet shall stand within thy gates, O Jerusalem.","our feet shall stand within thy gates, o jerusalem, dusty pilgrim feet, finally arrived, and the bathrobe duck wipeth them politely at the door.","arrived at the gates."],
+    [3,"Jerusalem is builded as a city that is compact together:","jerusalem is builded as a city that is compact together, snug and close, like the halo hutch on a rainy evening.","a city built close together."],
+    [4,"Whither the tribes go up, the tribes of the LORD, unto the testimony of Israel, to give thanks unto the name of the LORD.","whither the tribes go up, the tribes of the LORD, unto the testimony of israel, to give thanks unto the name of the LORD. all the tribes climb up together to say thank you, not to file a complaint with the fork union.","the tribes go up to give thanks."],
+    [5,"For there are set thrones of judgment, the thrones of the house of David.","for there are set thrones of judgment, the thrones of the house of david, where justice sitteth, and tod's law taketh careful notes from the back row.","thrones of judgment."],
+    [6,"Pray for the peace of Jerusalem: they shall prosper that love thee.","pray for the peace of jerusalem: they shall prosper that love thee. pray for the city's peace, and those who love it prosper, a prosperity with no glowing price tag.","pray for peace."],
+    [7,"Peace be within thy walls, and prosperity within thy palaces.","peace be within thy walls, and prosperity within thy palaces, peace in the walls, plenty in the palaces, and non-glowing glorbs on every shelf.","peace and prosperity."],
+    [8,"For my brethren and companions’ sakes, I will now say, Peace be within thee.","for my brethren and companions’ sakes, i will now say, peace be within thee, for the brethren, the companions, and the bathrobe duck who waddleth along with them.","for brethren and companions."],
+    [9,"Because of the house of the LORD our God I will seek thy good.","because of the house of the LORD our God i will seek thy good. for his house's sake i seek thy good, not mine own little advantage or a bigger share of cuni.","for the sake of the LORD's house."],
+  ] },

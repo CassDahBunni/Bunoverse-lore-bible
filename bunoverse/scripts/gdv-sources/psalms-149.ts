@@ -1,0 +1,12 @@
+
+  { book: "psalms", ch: 149, by: "written by daily-verse", verses: [
+    [1,"Praise ye the LORD. Sing unto the LORD a new song, and his praise in the congregation of saints.","praise ye the LORD. sing unto the LORD a new song, and his praise in the congregation of saints. a new song among the saints, fresh as the morning verse.","a new song."],
+    [2,"Let Israel rejoice in him that made him: let the children of Zion be joyful in their King.","let israel rejoice in him that made him: let the children of zion be joyful in their king. joyful in their maker and king, glad buns all around, ears perked.","joyful in their king."],
+    [3,"Let them praise his name in the dance: let them sing praises unto him with the timbrel and harp.","let them praise his name in the dance: let them sing praises unto him with the timbrel and harp. dancing, timbrel, harp, buns bouncing, lop ears swinging, the bathrobe duck keeping time.","dance, timbrel, harp."],
+    [4,"For the LORD taketh pleasure in his people: he will beautify the meek with salvation.","for the LORD taketh pleasure in his people: he will beautify the meek with salvation. he delights in his people and beautifies the meek with salvation.","beautify the meek."],
+    [5,"Let the saints be joyful in glory: let them sing aloud upon their beds.","let the saints be joyful in glory: let them sing aloud upon their beds. singing aloud even in bed, cozy praise under the blanket, nightcap optional.","sing aloud upon their beds."],
+    [6,"Let the high praises of God be in their mouth, and a twoedged sword in their hand;","let the high praises of God be in their mouth, and a twoedged sword in their hand; high praises in the mouth, and the twoedged sword in the hand.","high praises."],
+    [7,"To execute vengeance upon the heathen, and punishments upon the people;","to execute vengeance upon the heathen, and punishments upon the people; judgment carried out on the nations, as written, justice done at last.","judgment."],
+    [8,"To bind their kings with chains, and their nobles with fetters of iron;","to bind their kings with chains, and their nobles with fetters of iron; kings bound with chains, nobles with fetters of iron, their proud rule ended.","chains and fetters."],
+    [9,"To execute upon them the judgment written: this honour have all his saints. Praise ye the LORD.","to execute upon them the judgment written: this honour have all his saints. praise ye the LORD. the judgment written carried out: this honour have all his saints.","honour of the saints."],
+  ] },

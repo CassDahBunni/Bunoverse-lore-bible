@@ -1,0 +1,8 @@
+
+  { book: "psalms", ch: 70, by: "written by daily-verse", verses: [
+    [1,"Make haste, O God, to deliver me; make haste to help me, O LORD.","make haste, o god, to deliver me; make haste to help me, o LORD, hurry, deliver, hurry, help, hurry like cassie to the whistling kettle.","make haste."],
+    [2,"Let them be ashamed and confounded that seek after my soul: let them be turned backward, and put to confusion, that desire my hurt.","let them be ashamed and confounded that seek after my soul: let them be turned backward, and put to confusion, that desire my hurt, seekers of my soul ashamed, turned backward, like frogs chased from the leaf basket.","ashamed and confounded."],
+    [3,"Let them be turned back for a reward of their shame that say, Aha, aha.","let them be turned back for a reward of their shame that say, aha, aha, the aha-sayers turned back, the scoffing squirrels quiet.","aha, aha."],
+    [4,"Let all those that seek thee rejoice and be glad in thee: and let such as love thy salvation say continually, Let God be magnified.","let all those that seek thee rejoice and be glad in thee: and let such as love thy salvation say continually, let god be magnified, seekers rejoicing, god magnified, and the halo hutch rejoicing too.","let god be magnified."],
+    [5,"But I am poor and needy: make haste unto me, O God: thou art my help and my deliverer; O LORD, make no tarrying.","but i am poor and needy: make haste unto me, o god: thou art my help and my deliverer; o LORD, make no tarrying, poor and needy, hurry, no tarrying, the little bun is waiting.","make no tarrying."],
+  ] },

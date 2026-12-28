@@ -1,0 +1,9 @@
+
+  { book: "psalms", ch: 150, by: "written by daily-verse", verses: [
+    [1,"Praise ye the LORD. Praise God in his sanctuary: praise him in the firmament of his power.","praise ye the LORD. praise God in his sanctuary: praise him in the firmament of his power. praise in his sanctuary, praise in the sky of his power.","sanctuary and firmament."],
+    [2,"Praise him for his mighty acts: praise him according to his excellent greatness.","praise him for his mighty acts: praise him according to his excellent greatness. for his mighty acts, according to his excellent greatness, louder and louder.","mighty acts."],
+    [3,"Praise him with the sound of the trumpet: praise him with the psaltery and harp.","praise him with the sound of the trumpet: praise him with the psaltery and harp. trumpet sounding, psaltery and harp, the band warming up for the grand finale.","trumpet and harp."],
+    [4,"Praise him with the timbrel and dance: praise him with stringed instruments and organs.","praise him with the timbrel and dance: praise him with stringed instruments and organs. timbrel and dance, strings and pipes, buns twirling across the halo hutch floor.","timbrel and dance."],
+    [5,"Praise him upon the loud cymbals: praise him upon the high sounding cymbals.","praise him upon the loud cymbals: praise him upon the high sounding cymbals. loud cymbals, high sounding cymbals, the whole halo hutch ringing, cassie tapping the mug in time.","loud cymbals."],
+    [6,"Let every thing that hath breath praise the LORD. Praise ye the LORD.","let every thing that hath breath praise the LORD. praise ye the LORD. let every bun that hath breath praise the LORD, and every duck, frog, and mold bun too.","book of psalms: COMPLETE! 150/150 chapters — let every bun that hath breath praise the LORD!"],
+  ] },

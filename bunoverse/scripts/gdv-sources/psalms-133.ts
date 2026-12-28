@@ -1,0 +1,6 @@
+
+  { book: "psalms", ch: 133, by: "written by daily-verse", verses: [
+    [1,"Behold, how good and how pleasant it is for brethren to dwell together in unity!","behold, how good and how pleasant it is for brethren to dwell together in unity! how good, how pleasant, buns sharing one blanket without calling a meeting about it.","brethren in unity."],
+    [2,"It is like the precious ointment upon the head, that ran down upon the beard, even Aaron’s beard: that went down to the skirts of his garments;","it is like the precious ointment upon the head, that ran down upon the beard, even aaron’s beard: that went down to the skirts of his garments; precious oil poured on the head, running down aaron's beard to the hem, blessing that never stoppeth at the collar.","the anointing oil."],
+    [3,"As the dew of Hermon, and as the dew that descended upon the mountains of Zion: for there the LORD commanded the blessing, even life for evermore.","as the dew of hermon, and as the dew that descended upon the mountains of zion: for there the LORD commanded the blessing, even life for evermore. fresh dew on the mountains, and there the LORD commanded the blessing, life for evermore.","dew, and life for evermore."],
+  ] },

@@ -1,0 +1,7 @@
+
+  { book: "psalms", ch: 123, by: "written by daily-verse", verses: [
+    [1,"Unto thee lift I up mine eyes, O thou that dwellest in the heavens.","unto thee lift i up mine eyes, o thou that dwellest in the heavens, higher than the hills of the last song, straight to the one who dwelleth there.","eyes lifted to heaven."],
+    [2,"Behold, as the eyes of servants look unto the hand of their masters, and as the eyes of a maiden unto the hand of her mistress; so our eyes wait upon the LORD our God, until that he have mercy upon us.","behold, as the eyes of servants look unto the hand of their masters, and as the eyes of a maiden unto the hand of the mistress; so our eyes wait upon the LORD our God, until that he have mercy upon us. watching the hand, waiting for the kind signal, patient as cassie waiting for the kettle.","servants watching the master's hand."],
+    [3,"Have mercy upon us, O LORD, have mercy upon us: for we are exceedingly filled with contempt.","have mercy upon us, o LORD, have mercy upon us: for we are exceedingly filled with contempt, full to the brim with other folk's scorn, like a mug nobody asked to be filled.","mercy asked twice."],
+    [4,"Our soul is exceedingly filled with the scorning of those that are at ease, and with the contempt of the proud.","our soul is exceedingly filled with the scorning of those that are at ease, and with the contempt of the proud, the scoffing squirrels lounging on their comfy branch and laughing down at us.","scorn from the comfortable and proud."],
+  ] },

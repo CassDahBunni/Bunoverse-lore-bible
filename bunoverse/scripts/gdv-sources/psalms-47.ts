@@ -1,0 +1,12 @@
+
+  { book: "psalms", ch: 47, by: "written by daily-verse", verses: [
+    [1,"O clap your hands, all ye people; shout unto God with the voice of triumph.","o clap your hands, all ye people; shout unto god with the voice of triumph, clap, everybody, even the bathrobe duck flapping happily.","clap your hands."],
+    [2,"For the LORD most high is terrible; he is a great King over all the earth.","for the LORD most high is terrible; he is a great king over all the earth, awesome and great, king over all, halo hutch and beyond.","a great king."],
+    [3,"He shall subdue the people under us, and the nations under our feet.","he shall subdue the people under us, and the nations under our feet, nations subdued, underfoot like leaves the frogs dropped.","subdued."],
+    [4,"He shall choose our inheritance for us, the excellency of Jacob whom he loved. Selah.","he shall choose our inheritance for us, the excellency of jacob whom he loved. selah, he picks our inheritance, better than any cuni stash.","selah: chosen inheritance."],
+    [5,"God is gone up with a shout, the LORD with the sound of a trumpet.","god is gone up with a shout, the LORD with the sound of a trumpet, gone up with a shout and a trumpet, louder than the fork union whistle.","gone up with a shout."],
+    [6,"Sing praises to God, sing praises: sing praises unto our King, sing praises.","sing praises to god, sing praises: sing praises unto our king, sing praises, four times, and the halo hutch choir sings every one.","sing praises, four times."],
+    [7,"For God is the King of all the earth: sing ye praises with understanding.","for god is the king of all the earth: sing ye praises with understanding, sing with understanding, not just noise, not the racket of the fork union meeting.","praises with understanding."],
+    [8,"God reigneth over the heathen: God sitteth upon the throne of his holiness.","god reigneth over the heathen: god sitteth upon the throne of his holiness, reigning, seated on the holy throne, higher than any hutch roof.","god reigneth."],
+    [9,"The princes of the people are gathered together, even the people of the God of Abraham: for the shields of the earth belong unto God: he is greatly exalted.","the princes of the people are gathered together, even the people of the god of abraham: for the shields of the earth belong unto god: he is greatly exalted, princes gathered, shields belonging to god, greatly exalted, not to the scoffing squirrels.","shields belong to god."],
+  ] },

@@ -1,0 +1,11 @@
+
+  { book: "psalms", ch: 61, by: "written by daily-verse", verses: [
+    [1,"Hear my cry, O God; attend unto my prayer.","hear my cry, o god; attend unto my prayer, hear my cry, attend to my prayer, from this little bun.","hear my cry."],
+    [2,"From the end of the earth will I cry unto thee, when my heart is overwhelmed: lead me to the rock that is higher than I.","from the end of the earth will i cry unto thee, when my heart is overwhelmed: lead me to the rock that is higher than i, from the earth's end, overwhelmed, lead me to the higher rock, higher than the halo hutch roof.","rock higher than i."],
+    [3,"For thou hast been a shelter for me, and a strong tower from the enemy.","for thou hast been a shelter for me, and a strong tower from the enemy, a shelter, a strong tower, safer than the halo hutch walls.","shelter, strong tower."],
+    [4,"I will abide in thy tabernacle for ever: I will trust in the covert of thy wings. Selah.","i will abide in thy tabernacle for ever: i will trust in the covert of thy wings. selah, abiding forever, trusting under thy wings, cozy as the halo hutch at night.","selah: covert of thy wings."],
+    [5,"For thou, O God, hast heard my vows: thou hast given me the heritage of those that fear thy name.","for thou, o god, hast heard my vows: thou hast given me the heritage of those that fear thy name, vows heard, heritage given, richer than any cuni inheritance.","vows heard."],
+    [6,"Thou wilt prolong the king’s life: and his years as many generations.","thou wilt prolong the king’s life: and his years as many generations, the king's life prolonged, years like many generations of buns.","prolong the king's life."],
+    [7,"He shall abide before God for ever: O prepare mercy and truth, which may preserve him.","he shall abide before god for ever: o prepare mercy and truth, which may preserve him, abiding forever, mercy and truth preserving him, like cassie preserving the good tea.","mercy and truth."],
+    [8,"So will I sing praise unto thy name for ever, that I may daily perform my vows.","so will i sing praise unto thy name for ever, that i may daily perform my vows, singing forever, keeping vows daily, faithful as tod to his law.","daily vows."],
+  ] },

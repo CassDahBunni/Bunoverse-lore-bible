@@ -1,0 +1,8 @@
+
+  { book: "psalms", ch: 127, by: "written by daily-verse", verses: [
+    [1,"Except the LORD build the house, they labour in vain that build it: except the LORD keep the city, the watchman waketh but in vain.","except the LORD build the house, they labour in vain that build it: except the LORD keep the city, the watchman waketh but in vain. bricks without the LORD are just a pile; a watchman without him is just a sleepy bun.","unless the LORD builds."],
+    [2,"It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.","it is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep. all that anxious hustle, and he giveth his beloved sleep anyway.","sleep for the beloved."],
+    [3,"Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.","lo, children are an heritage of the LORD: and the fruit of the womb is his reward. children are a gift from the LORD, not a trophy for the shelf, and not a line item in any fork union ledger.","children, an heritage."],
+    [4,"As arrows are in the hand of a mighty man; so are children of the youth.","as arrows are in the hand of a mighty man; so are children of the youth. arrows ready in a strong hand, aimed toward good, straight and true.","arrows in the hand."],
+    [5,"Happy is the man that hath his quiver full of them: they shall not be ashamed, but they shall speak with the enemies in the gate.","happy is the man that hath his quiver full of them: they shall not be ashamed, but they shall speak with the enemies in the gate. a full quiver, and no shame at the gate, even when the enemies arrive with lawyers.","a full quiver."],
+  ] },

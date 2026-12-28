@@ -1,0 +1,11 @@
+
+  { book: "psalms", ch: 114, by: "written by daily-verse", verses: [
+    [1,"When Israel went out of Egypt, the house of Jacob from a people of strange language;","when israel went out of egypt, the house of jacob from a people of strange language; when israel went out of egypt, the house of jacob from a people of strange language, bags packed, sandals on.","out of egypt."],
+    [2,"Judah was his sanctuary, and Israel his dominion.","judah was his sanctuary, and israel his dominion. judah became his sanctuary, and israel his dominion, his own holy halo hutch.","judah his sanctuary."],
+    [3,"The sea saw it, and fled: Jordan was driven back.","the sea saw it, and fled: jordan was driven back. the sea saw it and fled; jordan was driven back, like the frog caught mid-heist.","the sea fled."],
+    [4,"The mountains skipped like rams, and the little hills like lambs.","the mountains skipped like rams, and the little hills like lambs. the mountains skipped like rams, and the little hills like lambs, a whole landscape doing zoomies.","landscape zoomies."],
+    [5,"What ailed thee, O thou sea, that thou fleddest? thou Jordan, that thou wast driven back?","what ailed thee, o thou sea, that thou fleddest? thou jordan, that thou wast driven back? what ailed thee, o sea, that thou fleddest? thou jordan, that thou wast driven back? spill it, the bathrobe duck wanteth to know.","what ailed thee, sea?"],
+    [6,"Ye mountains, that ye skipped like rams; and ye little hills, like lambs?","ye mountains, that ye skipped like rams; and ye little hills, like lambs? and ye mountains, why skipped ye like rams? and ye little hills, like lambs? who taught the hills to hop like buns?","why skipped ye?"],
+    [7,"Tremble, thou earth, at the presence of the Lord, at the presence of the God of Jacob;","tremble, thou earth, at the presence of the lord, at the presence of the god of jacob; tremble, thou earth, at the presence of the lord, at the presence of the god of jacob; even the scoffing squirrels go quiet.","tremble, earth."],
+    [8,"Which turned the rock into a standing water, the flint into a fountain of waters.","which turned the rock into a standing water, the flint into a fountain of waters. who turned the rock into a pool, the flint into a fountain of waters. even stone giveth drink when he saith so.","flint into a fountain."],
+  ] },

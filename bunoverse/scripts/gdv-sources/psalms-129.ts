@@ -1,0 +1,11 @@
+
+  { book: "psalms", ch: 129, by: "written by daily-verse", verses: [
+    [1,"Many a time have they afflicted me from my youth, may Israel now say:","many a time have they afflicted me from my youth, may israel now say: many a time, from the very start, and israel remembereth every one, as the halo hutch remembereth a spilled mug.","afflicted from youth."],
+    [2,"Many a time have they afflicted me from my youth: yet they have not prevailed against me.","many a time have they afflicted me from my youth: yet they have not prevailed against me. many a time, yet never for keeps, for the LORD held israel up.","yet not prevailed against."],
+    [3,"The plowers plowed upon my back: they made long their furrows.","the plowers plowed upon my back: they made long their furrows. long cruel furrows across the back, and still the back got up.","plowers on the back."],
+    [4,"The LORD is righteous: he hath cut asunder the cords of the wicked.","the LORD is righteous: he hath cut asunder the cords of the wicked. snip went the cords, and the bound one stood free, rubbing the wrists and blinking.","cords cut asunder."],
+    [5,"Let them all be confounded and turned back that hate Zion.","let them all be confounded and turned back that hate zion, turned back like frogs who forgot which leaf they came for.","haters of zion turned back."],
+    [6,"Let them be as the grass upon the housetops, which withereth afore it groweth up:","let them be as the grass upon the housetops, which withereth afore it groweth up. rooftop grass, gone before it ever grew, never a leaf for any frog to steal.","grass on the housetops."],
+    [7,"Wherewith the mower filleth not his hand; nor he that bindeth sheaves his bosom.","wherewith the mower filleth not his hand; nor he that bindeth sheaves his bosom. nothing there worth a handful, nothing worth an armful, an empty harvest for empty cruelty.","no harvest for the mower."],
+    [8,"Neither do they which go by say, The blessing of the LORD be upon you: we bless you in the name of the LORD.","neither do they which go by say, the blessing of the LORD be upon you: we bless you in the name of the LORD. no passerby blesseth the cruel; the harvest blessing is not theirs.","no blessing from passersby."],
+  ] },

@@ -1,0 +1,11 @@
+
+  { book: "psalms", ch: 121, by: "written by daily-verse", verses: [
+    [1,"I will lift up mine eyes unto the hills, from whence cometh my help.","i will lift up mine eyes unto the hills, from whence cometh my help. up past the hills the pilgrim looketh, for the hills themselves are not the helper.","the pilgrim's travelling song, eyes on the hills."],
+    [2,"My help cometh from the LORD, which made heaven and earth.","my help cometh from the LORD, which made heaven and earth, and every hill, and the little halo hutch tucked beneath them.","the answer: help comes from the maker."],
+    [3,"He will not suffer thy foot to be moved: he that keepeth thee will not slumber.","he will not suffer thy foot to be moved: he that keepeth thee will not slumber, not even on the steep bit of the road where the droop troops nap.","the foot kept steady."],
+    [4,"Behold, he that keepeth Israel shall neither slumber nor sleep.","behold, he that keepeth israel shall neither slumber nor sleep. the keeper is awake all night, so the buns of the halo hutch may rest, glasses folded on the nightstand.","the keeper never sleeps."],
+    [5,"The LORD is thy keeper: the LORD is thy shade upon thy right hand.","the LORD is thy keeper: the LORD is thy shade upon thy right hand, cool shade on the sunny climb, better than any parasol the scoffing squirrels sell, and no glowing required.","shade at the right hand."],
+    [6,"The sun shall not smite thee by day, nor the moon by night.","the sun shall not smite thee by day, nor the moon by night. neither noon heat nor night chill shall harm thee; grow not glow.","day and night both guarded."],
+    [7,"The LORD shall preserve thee from all evil: he shall preserve thy soul.","the LORD shall preserve thee from all evil: he shall preserve thy soul, safer than any cuni locked in the supply cupboard, and no frog leaf crimer getteth the key.","soul preserved from evil."],
+    [8,"The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.","the LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore, every trip out the hutch door and every trip back in.","going out and coming in, forever."],
+  ] },

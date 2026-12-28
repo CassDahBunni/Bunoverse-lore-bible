@@ -1,0 +1,11 @@
+
+  { book: "psalms", ch: 130, by: "written by daily-verse", verses: [
+    [1,"Out of the depths have I cried unto thee, O LORD.","out of the depths have i cried unto thee, o LORD, from deeper than the bathrobe duck's pond, and the duck brought a towel but could not reach this far down.","out of the depths."],
+    [2,"Lord, hear my voice: let thine ears be attentive to the voice of my supplications.","lord, hear my voice: let thine ears be attentive to the voice of my supplications. a small voice from far down, asking to be heard, and heaven leaneth close to listen.","hear my voice."],
+    [3,"If thou, LORD, shouldest mark iniquities, O Lord, who shall stand?","if thou, LORD, shouldest mark iniquities, o Lord, who shall stand? if every wrong were kept on the ledger, who could stand? not one bun.","who could stand?"],
+    [4,"But there is forgiveness with thee, that thou mayest be feared.","but there is forgiveness with thee, that thou mayest be feared. forgiveness is with thee, and it maketh us love and reverence thee more.","forgiveness with thee."],
+    [5,"I wait for the LORD, my soul doth wait, and in his word do I hope.","i wait for the LORD, my soul doth wait, and in his word do i hope. waiting, with his word for a blanket, and cassie's tea gone cold beside me, forgotten.","waiting, and hoping."],
+    [6,"My soul waiteth for the Lord more than they that watch for the morning: I say, more than they that watch for the morning.","my soul waiteth for the Lord more than they that watch for the morning: i say, more than they that watch for the morning. more than the night watch waiteth for dawn, more than a bun waiteth for the morning verse.","more than watchmen for the morning."],
+    [7,"Let Israel hope in the LORD: for with the LORD there is mercy, and with him is plenteous redemption.","let israel hope in the LORD: for with the LORD there is mercy, and with him is plenteous redemption. mercy with him, and redemption enough for everyone, plenteous as a full cuni supply.","plenteous redemption."],
+    [8,"And he shall redeem Israel from all his iniquities.","and he shall redeem israel from all his iniquities. from all of them, none left behind on the shelf of the mystery globdish nobody talketh about.","redeemed from all iniquities."],
+  ] },
