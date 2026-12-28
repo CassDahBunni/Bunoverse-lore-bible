@@ -54,13 +54,14 @@ def delivered_job_chapters() -> list[dict]:
         if text.endswith(","):
             text = text[:-1]
         chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
-    psalm = JOB_SOURCES / "psalms-1.ts"
-    if not psalm.exists():
-        raise SystemExit(f"missing delivered chapter {psalm}")
-    text = psalm.read_text(encoding="utf-8").strip()
-    if text.endswith(","):
-        text = text[:-1]
-    chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
+    for n in range(1, 11):
+        psalm = JOB_SOURCES / f"psalms-{n}.ts"
+        if not psalm.exists():
+            raise SystemExit(f"missing delivered chapter {psalm}")
+        text = psalm.read_text(encoding="utf-8").strip()
+        if text.endswith(","):
+            text = text[:-1]
+        chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
     return chapters
 
 
@@ -87,14 +88,15 @@ def main() -> None:
     src_chs = source_chapters() + delivered_job_chapters()
     js_chs = json_chapters()
 
-    if len(src_chs) != 479:
-        errors.append(f"expected 479 source chapters, got {len(src_chs)}")
+    if len(src_chs) != 488:
+        errors.append(f"expected 488 source chapters, got {len(src_chs)}")
     if len(src_chs) != len(js_chs):
         errors.append(f"chapter count source {len(src_chs)} json {len(js_chs)}")
 
     seen = set()
     new_verses = 0
     later_verses = 0
+    psalm_verses = 0
     for a, b in zip(src_chs, js_chs):
         key = (a["book"], a["ch"])
         if key in seen:
@@ -109,17 +111,22 @@ def main() -> None:
             new_verses += len(a["verses"])
         if a["book"] == "job" and a["ch"] >= 31:
             later_verses += len(a["verses"])
+        if a["book"] == "psalms" and a["ch"] >= 2:
+            psalm_verses += len(a["verses"])
 
     if new_verses != 152:
         errors.append(f"job 24–30 should have 152 verses, got {new_verses}")
     if later_verses != 351:
         errors.append(f"job 31–42 should have 351 verses, got {later_verses}")
+    if psalm_verses != 114:
+        errors.append(f"psalms 2–10 should have 114 verses, got {psalm_verses}")
 
     if src_chs[0]["book"] != "genesis" or src_chs[0]["ch"] != 1:
         errors.append("first chapter is not genesis 1")
-    if src_chs[-1]["book"] != "psalms" or src_chs[-1]["ch"] != 1:
-        errors.append("last chapter is not psalms 1")
-    if len(src_chs[-1]["verses"]) != 6:
+    if src_chs[-1]["book"] != "psalms" or src_chs[-1]["ch"] != 10:
+        errors.append("last chapter is not psalms 10")
+    psalm1 = next((c for c in src_chs if c["book"] == "psalms" and c["ch"] == 1), None)
+    if not psalm1 or len(psalm1["verses"]) != 6:
         errors.append("psalms 1 should have 6 verses")
 
     orig = unwrap(EXPORT / "main-lore-bible.txt")
@@ -188,18 +195,18 @@ def main() -> None:
     index = json.loads((ROOT / "public/gdv-bible/index.json").read_text(encoding="utf-8"))
     if index["chapterCount"] != len(src_chs):
         errors.append("index chapterCount mismatch")
-    if index.get("coverage") != "genesis 1 through psalms 1":
-        errors.append("index coverage is not genesis 1 through psalms 1")
-    if index.get("incoming") != "psalms 2 through revelation":
-        errors.append("index incoming is not psalms 2 through revelation")
-    if index.get("last") != {"book": "psalms", "ch": 1}:
-        errors.append("index last chapter is not psalms 1")
+    if index.get("coverage") != "genesis 1 through psalms 10":
+        errors.append("index coverage is not genesis 1 through psalms 10")
+    if index.get("incoming") != "psalms 11 through revelation":
+        errors.append("index incoming is not psalms 11 through revelation")
+    if index.get("last") != {"book": "psalms", "ch": 10}:
+        errors.append("index last chapter is not psalms 10")
     job_meta = next((b for b in index["books"] if b["slug"] == "job"), None)
     if not job_meta or job_meta["chapters"] != list(range(1, 43)):
         errors.append("index job chapters are not 1 through 42")
     psalms_meta = next((b for b in index["books"] if b["slug"] == "psalms"), None)
-    if not psalms_meta or psalms_meta["chapters"] != [1]:
-        errors.append("index psalms chapters are not just psalms 1")
+    if not psalms_meta or psalms_meta["chapters"] != list(range(1, 11)):
+        errors.append("index psalms chapters are not 1 through 10")
 
     if errors:
         print("VERIFY FAILED")
@@ -208,7 +215,7 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–psalms 1, "
+        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–psalms 10, "
         f"{len(daily_lore)} daily verses, zero duplicates, zero missing verses"
     )
 

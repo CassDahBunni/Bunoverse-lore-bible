@@ -1,16 +1,16 @@
 {
   "title": "the gdv bible",
-  "coverage": "genesis 1 through psalms 1",
-  "chapterCount": 479,
+  "coverage": "genesis 1 through psalms 10",
+  "chapterCount": 488,
   "first": {
     "book": "genesis",
     "ch": 1
   },
   "last": {
     "book": "psalms",
-    "ch": 1
+    "ch": 10
   },
-  "incoming": "psalms 2 through revelation",
+  "incoming": "psalms 11 through revelation",
   "books": [
     {
       "book": "genesis",
@@ -620,7 +620,16 @@
       "book": "psalms",
       "slug": "psalms",
       "chapters": [
-        1
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
       "file": "psalms.json"
     }
