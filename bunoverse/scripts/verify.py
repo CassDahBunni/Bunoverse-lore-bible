@@ -43,6 +43,37 @@ def source_chapters() -> list[dict]:
     return chapters
 
 
+def delivered_numbers_1() -> dict:
+    """Parse the restored numbers 1 markdown: KJV and GDV pairs, word for word."""
+    path = JOB_SOURCES / "numbers-01.md"
+    if not path.exists():
+        raise SystemExit(f"missing delivered chapter {path}")
+    verses: list[list] = []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    i = 0
+    while i < len(lines):
+        m = re.match(r"^> 1:(\d+) (.*)$", lines[i])
+        if m:
+            n = int(m.group(1))
+            kjv = m.group(2)
+            i += 1
+            while i < len(lines) and lines[i].strip() == "":
+                i += 1
+            if i >= len(lines) or lines[i].startswith(">") or lines[i].startswith("#"):
+                raise SystemExit(f"missing gdv for numbers 1:{n}")
+            # restored original is kjv + gdv; keep the empty hutch-note slot used by the reader
+            verses.append([n, kjv, lines[i], ""])
+        i += 1
+    if [v[0] for v in verses] != list(range(1, 55)):
+        raise SystemExit("delivered numbers 1 is not 54 sequential verses")
+    return {
+        "book": "numbers",
+        "ch": 1,
+        "by": "written by daily-verse, tod's law check by tod",
+        "verses": verses,
+    }
+
+
 def delivered_job_chapters() -> list[dict]:
     """Parse job-24.ts through job-42.ts exactly as delivered, including unicode escapes."""
     chapters: list[dict] = []
@@ -86,6 +117,15 @@ def main() -> None:
     errors: list[str] = []
     # genesis 1–job 23 still come from the canvas export; job 24–42 come from the later deliveries
     src_chs = source_chapters() + delivered_job_chapters()
+    restored = delivered_numbers_1()
+    replaced = False
+    for i, ch in enumerate(src_chs):
+        if ch["book"] == "numbers" and ch["ch"] == 1:
+            src_chs[i] = restored
+            replaced = True
+            break
+    if not replaced:
+        raise SystemExit("canvas export is missing numbers 1")
     js_chs = json_chapters()
 
     if len(src_chs) != 628:
