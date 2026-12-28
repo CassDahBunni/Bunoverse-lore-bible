@@ -13,6 +13,8 @@
 
 * { box-sizing: border-box; }
 
+img { max-width: 100%; }
+
 html, body, #root {
   margin: 0;
   min-height: 100%;
@@ -268,8 +270,13 @@ a { color: var(--wine); }
   color: var(--gold2);
 }
 
+.gb-tile-wide {
+  grid-column: span 2;
+}
+
 @media (max-width: 640px) {
   .site-shell { padding: 8px; }
   .site-switch { border-radius: 12px; }
   .gdv-wrap { border-radius: 14px; }
+  .gb-tile-wide { grid-column: span 1; }
 }

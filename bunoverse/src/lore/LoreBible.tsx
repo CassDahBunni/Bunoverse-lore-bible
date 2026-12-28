@@ -718,7 +718,7 @@ function ProfileGrid({ onOpen }: { onOpen: (i: number) => void }) {
           <div key={c[0]} className="gb-card" role="button" tabIndex={0} onClick={() => onOpen(i)} onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => { if (e.key === "Enter" || e.key === " ") onOpen(i); }} style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, padding: "18px 12px 16px", borderRadius: 14, border: `1px solid ${P.gold}`, borderTop: `3px solid ${l.c1}`, background: `linear-gradient(170deg, #2a1a0e 0%, ${P.espresso} 100%)`, color: P.cream }}>
             <div style={{ position: "absolute", top: 8, right: 10, fontFamily: theme.font.mono, fontSize: 10, color: P.cyan }}>{"2:" + (i + 1)}</div>
             <div className="gb-float" style={{ position: "relative", width: 96, height: 96, borderRadius: "50%", overflow: "hidden", border: `2px solid ${l.c1}`, background: P.coin, display: "flex", alignItems: "center", justifyContent: "center", animationDelay: `${(i % 6) * 0.6}s` }}>
-              {a !== "" ? <LoreImg k={a} alt={c[0]} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Motif kind={l.motif} c1={l.c1} c2={l.c2} size={70} />}
+              {a !== "" ? <LoreImg k={a} alt={c[0]} style={{ width: "100%", height: "100%", objectFit: a === "pf-fork" ? "contain" : "cover", objectPosition: "center top" }} /> : <Motif kind={l.motif} c1={l.c1} c2={l.c2} size={70} />}
             </div>
             {i === 1 && a !== "" && (
               <span aria-hidden="true" style={{ position: "absolute", top: 92, left: "calc(50% + 22px)", background: "#24160b", borderRadius: "50%", padding: 3, border: "2px solid #e2bd76", lineHeight: 0 }}><Gavel size={22} /></span>
@@ -856,35 +856,49 @@ function CourtScroll({ rows, onOpen }: { rows: string[][]; onOpen: (i: number) =
   );
 }
 
+const WIDE_BANNERS = new Set(["connected (jp banner)", "kemono buno (jp banner)", "buno + komi magical forest banner"]);
+
 function Tiles({ rows, onOpen }: { rows: string[][]; onOpen: (k: string) => void }) {
   const theme = useGrokTheme();
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 18 }}>
-      {rows.map((r: string[]) => (
-        <div key={r[0]} className="gb-card" onClick={() => onOpen(r[0])} style={{ ...parchment, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
-          <LoreImg k={r[0]} alt={r[0]} style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", borderRadius: 8, border: `3px double ${P.gold}` }} />
+      {rows.map((r: string[]) => {
+        const wide = WIDE_BANNERS.has(r[0]);
+        return (
+        <div key={r[0]} className={wide ? "gb-card gb-tile-wide" : "gb-card"} onClick={() => onOpen(r[0])} style={{ ...parchment, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+          {/* contain + mat so wide banners and tall pieces stay whole instead of cropping */}
+          <LoreImg k={r[0]} alt={r[0]} style={{ width: "100%", aspectRatio: wide ? "auto" : "1 / 1", height: wide ? "auto" : undefined, objectFit: "contain", background: P.parch2, borderRadius: 8, border: `3px double ${P.gold}` }} />
           <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 14 }}><Cap text={r[0]} size={20} /></div>
           <div style={{ fontSize: 12, lineHeight: "17px" }}>{r[2]}</div>
           <div style={{ fontSize: 11, lineHeight: "15px", fontFamily: theme.font.mono, color: P.roast, wordBreak: "break-all" }}>{r[1]}</div>
           <div style={{ fontSize: 11, color: P.roast }}>{"dxbean? " + r[3]}</div>
           {isDx(r) && <div style={{ fontSize: 11, lineHeight: "15px", color: P.wine, fontWeight: 700 }}>{SAFETY}</div>}
         </div>
-      ))}
+        );
+      })}
     </div>
   );
+}
+
+function lightboxTitle(k: string): string {
+  const verse = gdv.find((r: string[]) => r[3] === k);
+  if (verse) return verse[0] + " · " + verse[1];
+  const row = gallery.find((r: string[]) => r[0] === k);
+  return row ? row[0] : k;
 }
 
 function Lightbox({ k, onClose }: { k: string; onClose: () => void }) {
   const theme = useGrokTheme();
   const row = gallery.find((r: string[]) => r[0] === k);
+  const title = lightboxTitle(k);
   return (
     <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 40, background: "rgba(12,7,3,0.84)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-      <div onClick={(e: MouseEvent<HTMLDivElement>) => e.stopPropagation()} style={{ ...parchment, width: "100%", maxWidth: 520, maxHeight: "88vh", overflowY: "auto", animation: "gb-pop 340ms cubic-bezier(.34,1.56,.64,1)" }}>
+      <div onClick={(e: MouseEvent<HTMLDivElement>) => e.stopPropagation()} style={{ ...parchment, width: "100%", maxWidth: "min(960px, 96vw)", maxHeight: "88vh", overflowY: "auto", animation: "gb-pop 340ms cubic-bezier(.34,1.56,.64,1)" }}>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 10 }}>
-          <span style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 18 }}><Cap text={k} size={26} /></span>
+          <span style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 18 }}><Cap text={title} size={26} /></span>
           <button onClick={onClose} className="gb-btn" style={btn(theme.font.mono)}>{"✕ close"}</button>
         </div>
-        <LoreImg k={k} alt={k} style={{ display: "block", width: "100%", maxWidth: 340, margin: "0 auto", borderRadius: 8, border: `3px double ${P.gold}` }} />
+        <LoreImg k={k} alt={title} style={{ display: "block", width: "100%", maxWidth: "100%", maxHeight: "80vh", objectFit: "contain", margin: "0 auto", borderRadius: 8, border: `3px double ${P.gold}` }} />
         {row && <div style={{ marginTop: 10, fontSize: 14 }}>{row[2]}</div>}
         {row && <div style={{ marginTop: 4, fontSize: 12, fontFamily: theme.font.mono, color: P.roast, wordBreak: "break-all" }}>{row[1]}</div>}
         {row && isDx(row) && <div style={{ marginTop: 8, fontSize: 13, color: P.wine, fontWeight: 700 }}>{SAFETY}</div>}
@@ -945,8 +959,9 @@ function GdvScroll({ onOpen }: { onOpen: (k: string) => void }) {
         ))}
       </div>
       <div style={{ ...parchment, display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start" }}>
-        <div role="button" tabIndex={0} title={"open art: " + r[4]} onClick={() => onOpen(r[3])} onKeyDown={(ev: KeyboardEvent<HTMLDivElement>) => { if (ev.key === "Enter" || ev.key === " ") onOpen(r[3]); }} style={{ flex: "0 1 220px", minWidth: 160, cursor: "pointer", border: `2px solid ${P.gold}`, borderRadius: 10, overflow: "hidden", boxShadow: "0 3px 0 #4e321a" }}>
-          <LoreImg k={r[3]} alt={r[4]} />
+        <div role="button" tabIndex={0} title={"open art: " + r[4]} onClick={() => onOpen(r[3])} onKeyDown={(ev: KeyboardEvent<HTMLDivElement>) => { if (ev.key === "Enter" || ev.key === " ") onOpen(r[3]); }} style={{ flex: "0 1 320px", minWidth: 160, maxWidth: "100%", cursor: "pointer", border: `2px solid ${P.gold}`, borderRadius: 10, overflow: "hidden", boxShadow: "0 3px 0 #4e321a" }}>
+          {/* scale full-res daily verse art to the card instead of clipping a native-size slice */}
+          <LoreImg k={r[3]} alt={r[4]} style={{ display: "block", width: "100%", height: "auto", maxWidth: "100%" }} />
         </div>
         <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 700, color: P.roast }}>{r[1] + " (gdv)"}</div>
