@@ -1,0 +1,5 @@
+
+  { book: "1-enoch", section: "outer-scrolls", ch: 105, by: "written by daily-verse", verses: [
+    [1, "In those days the Lord bade (them) to summon and testify to the children of earth concerning their wisdom: Show (it) unto them; for ye are their guides, and a recompense over the whole earth.", "in those days the lord told (them) to summon and testify to the children of earth about their wisdom: show (it) to them, for you are their guides, and a reward over the whole earth. guides for the earth, like the halo hutch guides.", "chapter 105 is missing from the greek Chester Beatty papyrus, which ends at 104:13, so some scholars think it was added later."],
+    [2, "For I and My Son will be united with them for ever in the paths of uprightness in their lives; and ye shall have peace: rejoice, ye children of uprightness. Amen.", "for i and my son will be joined with them for ever, walking the paths of uprightness throughout their lives; and you will have peace. rejoice, you children of uprightness. amen. peace, and a happy amen, with cassie's tea.", ""],
+  ] },

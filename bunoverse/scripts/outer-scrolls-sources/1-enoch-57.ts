@@ -1,0 +1,6 @@
+
+  { book: "1-enoch", section: "outer-scrolls", ch: 57, by: "written by daily-verse", verses: [
+    [1, "And it came to pass after this that I saw another host of wagons, and men riding thereon, and coming on the winds from the east, and from the west to the south.", "after this i saw another host of wagons with men riding in them, coming on the winds from the east and from the west toward the south. wagons riding the wind: the noisiest caravan in the whole vision, louder than the fork union parade.", ""],
+    [2, "And the noise of their wagons was heard, and when this turmoil took place the holy ones from heaven remarked it, and the pillars of the earth were moved from their place, and the sound thereof was heard from the one end of heaven to the other, in one day.", "the rumble of their wagons was heard, and when that turmoil began, the holy ones in heaven noticed it; the pillars of the earth were shaken out of place, and the sound carried from one end of heaven to the other, all in a single day. loud enough to wake the droop troops.", ""],
+    [3, "And they shall all fall down and worship the Lord of Spirits. And this is the end of the second Parable.", "they will all bow down and worship the lord of spirits. and here the second parable ends. curtain call, and everyone bows, even the bathrobe duck.", "the second parable ends here."],
+  ] },

@@ -1,0 +1,4 @@
+
+  { book: "1-enoch", section: "outer-scrolls", ch: 4, by: "written by daily-verse", verses: [
+    [1, "And again, observe ye the days of summer how the sun is above the earth over against it. And you seek shade and shelter by reason of the heat of the sun, and the earth also burns with growing heat, and so you cannot tread on the earth, or on a rock by reason of its heat.", "and again, mark the summer days, when the sun stands over the earth right above it. ye seek shade and shelter from the sun's heat, and the earth itself burns with growing heat, so that ye cannot set foot on the ground or on a rock because of its heat, and the mold bun must be moved into the shade, for mold buns are delicate.", "another one-verse chapter, paired with chapter 3: winter trees, then summer heat."],
+  ] },

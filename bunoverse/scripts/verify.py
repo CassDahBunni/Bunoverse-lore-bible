@@ -93,7 +93,86 @@ def delivered_job_chapters() -> list[dict]:
         if text.endswith(","):
             text = text[:-1]
         chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
+    for n in range(1, 32):
+        proverb = JOB_SOURCES / f"proverbs-{n}.ts"
+        if not proverb.exists():
+            raise SystemExit(f"missing delivered chapter {proverb}")
+        text = proverb.read_text(encoding="utf-8").strip()
+        if text.endswith(","):
+            text = text[:-1]
+        chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
     return chapters
+
+
+OUTER_SOURCES = ROOT / "scripts/outer-scrolls-sources"
+
+
+def load_delivered(path: Path) -> dict:
+    if not path.exists():
+        raise SystemExit(f"missing delivered chapter {path}")
+    text = path.read_text(encoding="utf-8").strip()
+    if text.endswith(","):
+        text = text[:-1]
+    return eval_js("ch", "const ch = " + text + ";\n")
+
+
+def verify_outer_scrolls(errors: list[str]) -> None:
+    """Outer scrolls stay in their own files and never enter the 66-book canon count."""
+    index_path = ROOT / "public/outer-scrolls/index.json"
+    if not index_path.exists():
+        errors.append("outer scrolls index missing")
+        return
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    if index.get("banner") != "Historical & Deuterocanonical — background reading & historical context, not equal Scripture.":
+        errors.append("outer scrolls canon banner mismatch")
+    if index.get("chapterCount") != 116 or index.get("verseCount") != 1495:
+        errors.append("outer scrolls index counts are not 116 chapters / 1495 verses")
+
+    canon = json.loads((ROOT / "public/gdv-bible/index.json").read_text(encoding="utf-8"))
+    canon_slugs = {b["slug"] for b in canon["books"]}
+    if "1-enoch" in canon_slugs or "book-of-giants" in canon_slugs:
+        errors.append("outer scrolls leaked into the canon index")
+
+    expected = (
+        ("1-enoch", 108, 1080),
+        ("book-of-giants", 8, 415),
+    )
+    total_chapters = 0
+    total_verses = 0
+    for slug, chapter_count, verse_count in expected:
+        path = ROOT / "public/outer-scrolls" / f"{slug}.json"
+        if not path.exists():
+            errors.append(f"missing outer scrolls book {slug}")
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("slug") != slug or data.get("section") != "outer-scrolls":
+            errors.append(f"{slug} is not marked as outer-scrolls")
+        if [c["ch"] for c in data["chapters"]] != list(range(1, chapter_count + 1)):
+            errors.append(f"{slug} chapters are not 1 through {chapter_count}")
+        verses = 0
+        for n, chapter in enumerate(data["chapters"], start=1):
+            src = load_delivered(OUTER_SOURCES / f"{slug}-{n}.ts")
+            if src.get("book") != slug or src.get("ch") != n or src.get("section") != "outer-scrolls":
+                errors.append(f"delivered {slug} {n} header mismatch")
+            if chapter.get("by") != src.get("by") or chapter.get("verses") != src.get("verses"):
+                errors.append(f"outer scrolls mismatch {slug} {n}")
+            verses += len(chapter["verses"])
+        if verses != verse_count:
+            errors.append(f"{slug} should have {verse_count} verses, got {verses}")
+        total_chapters += len(data["chapters"])
+        total_verses += verses
+    if total_chapters != 116 or total_verses != 1495:
+        errors.append(f"outer scrolls totals {total_chapters} chapters / {total_verses} verses")
+
+    # lacunae and charles letter-labels must survive the json write
+    giants = json.loads((ROOT / "public/outer-scrolls/book-of-giants.json").read_text(encoding="utf-8"))
+    lacunae = sum(1 for ch in giants["chapters"] for v in ch["verses"] if "[...]" in v[1] or "[...]" in v[2] or "[...]" in v[3])
+    if lacunae < 1:
+        errors.append("book of giants lost its [...] lacunae")
+    enoch = json.loads((ROOT / "public/outer-scrolls/1-enoch.json").read_text(encoding="utf-8"))
+    enoch5 = next(c for c in enoch["chapters"] if c["ch"] == 5)
+    if [v[0] for v in enoch5["verses"]] != [1, 2, 3, 4, 5, "6a", "6b", "6c", "7c", "6d", "6e", "6f", "6g", "6i", "6j", "7a", "7b", 8, 9]:
+        errors.append("1 enoch 5 lettered verse labels were not kept")
 
 
 def json_chapters() -> list[dict]:
@@ -128,8 +207,8 @@ def main() -> None:
         raise SystemExit("canvas export is missing numbers 1")
     js_chs = json_chapters()
 
-    if len(src_chs) != 628:
-        errors.append(f"expected 628 source chapters, got {len(src_chs)}")
+    if len(src_chs) != 659:
+        errors.append(f"expected 659 source chapters, got {len(src_chs)}")
     if len(src_chs) != len(js_chs):
         errors.append(f"chapter count source {len(src_chs)} json {len(js_chs)}")
 
@@ -139,6 +218,7 @@ def main() -> None:
     psalm_verses = 0
     book1_verses = 0
     rest_verses = 0
+    proverb_verses = 0
     for a, b in zip(src_chs, js_chs):
         key = (a["book"], a["ch"])
         if key in seen:
@@ -159,6 +239,8 @@ def main() -> None:
             book1_verses += len(a["verses"])
         if a["book"] == "psalms" and a["ch"] >= 42:
             rest_verses += len(a["verses"])
+        if a["book"] == "proverbs":
+            proverb_verses += len(a["verses"])
 
     if new_verses != 152:
         errors.append(f"job 24–30 should have 152 verses, got {new_verses}")
@@ -170,11 +252,13 @@ def main() -> None:
         errors.append(f"psalms 11–41 should have 496 verses, got {book1_verses}")
     if rest_verses != 1845:
         errors.append(f"psalms 42–150 should have 1845 verses, got {rest_verses}")
+    if proverb_verses != 915:
+        errors.append(f"proverbs 1–31 should have 915 verses, got {proverb_verses}")
 
     if src_chs[0]["book"] != "genesis" or src_chs[0]["ch"] != 1:
         errors.append("first chapter is not genesis 1")
-    if src_chs[-1]["book"] != "psalms" or src_chs[-1]["ch"] != 150:
-        errors.append("last chapter is not psalms 150")
+    if src_chs[-1]["book"] != "proverbs" or src_chs[-1]["ch"] != 31:
+        errors.append("last chapter is not proverbs 31")
     psalm1 = next((c for c in src_chs if c["book"] == "psalms" and c["ch"] == 1), None)
     if not psalm1 or len(psalm1["verses"]) != 6:
         errors.append("psalms 1 should have 6 verses")
@@ -245,18 +329,31 @@ def main() -> None:
     index = json.loads((ROOT / "public/gdv-bible/index.json").read_text(encoding="utf-8"))
     if index["chapterCount"] != len(src_chs):
         errors.append("index chapterCount mismatch")
-    if index.get("coverage") != "genesis 1 through psalms 150":
-        errors.append("index coverage is not genesis 1 through psalms 150")
-    if index.get("incoming") != "proverbs 1 through revelation":
-        errors.append("index incoming is not proverbs 1 through revelation")
-    if index.get("last") != {"book": "psalms", "ch": 150}:
-        errors.append("index last chapter is not psalms 150")
+    if index.get("coverage") != "genesis 1 through proverbs 31":
+        errors.append("index coverage is not genesis 1 through proverbs 31")
+    if index.get("incoming") != "ecclesiastes 1 through revelation":
+        errors.append("index incoming is not ecclesiastes 1 through revelation")
+    if index.get("last") != {"book": "proverbs", "ch": 31}:
+        errors.append("index last chapter is not proverbs 31")
+    proverb_meta = next((b for b in index["books"] if b["slug"] == "proverbs"), None)
+    if not proverb_meta or proverb_meta["chapters"] != list(range(1, 32)):
+        errors.append("index proverbs chapters are not 1 through 31")
+    if index["books"][-1]["slug"] != "proverbs":
+        errors.append("proverbs is not the last canon book")
     job_meta = next((b for b in index["books"] if b["slug"] == "job"), None)
     if not job_meta or job_meta["chapters"] != list(range(1, 43)):
         errors.append("index job chapters are not 1 through 42")
     psalms_meta = next((b for b in index["books"] if b["slug"] == "psalms"), None)
     if not psalms_meta or psalms_meta["chapters"] != list(range(1, 151)):
         errors.append("index psalms chapters are not 1 through 150")
+
+    verify_outer_scrolls(errors)
+
+    lore_range = "genesis 1 through proverbs 31"
+    if lore_range not in lore:
+        errors.append("lore gdv range is not genesis 1 through proverbs 31")
+    if "the outer scrolls" not in (ROOT / "src/App.tsx").read_text(encoding="utf-8"):
+        errors.append("outer scrolls nav tab missing")
 
     if errors:
         print("VERIFY FAILED")
@@ -265,8 +362,8 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–psalms 150, "
-        f"{len(daily_lore)} daily verses, zero duplicates, zero missing verses"
+        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–proverbs 31, "
+        f"{len(daily_lore)} daily verses, outer scrolls kept separate, zero duplicates, zero missing verses"
     )
 
 

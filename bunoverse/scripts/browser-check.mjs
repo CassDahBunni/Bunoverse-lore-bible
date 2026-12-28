@@ -97,13 +97,13 @@ try {
   await page.waitForFunction(() => document.body.innerText.includes("in the beginning, before the hutch"));
 
   const gdvText = await page.evaluate(() => document.body.innerText);
-  if (!gdvText.includes("proverbs 1 through revelation")) {
+  if (!gdvText.includes("ecclesiastes 1 through revelation")) {
     fail("gdv status banner missing incoming note");
   }
-  if (!gdvText.includes("628 chapters")) {
+  if (!gdvText.includes("659 / 1,189 chapters")) {
     fail("gdv status banner missing chapter count");
   }
-  if (!gdvText.includes("genesis 1 through psalms 150")) {
+  if (!gdvText.includes("genesis 1 through proverbs 31")) {
     fail("gdv status banner missing coverage range");
   }
 
@@ -113,8 +113,25 @@ try {
   if (!psalms150.includes("book of psalms: COMPLETE! 150/150 chapters")) {
     fail("psalms 150 last hutch note missing");
   }
-  if (!psalms150.includes("proverbs 1 incoming")) {
-    fail("psalms 150 missing incoming next button");
+  if (!psalms150.includes("proverbs 1 →")) {
+    fail("psalms 150 missing next button to proverbs 1");
+  }
+
+  await page.goto(BASE + "/#/gdv/proverbs/1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("proverbs 1"));
+  const proverbs1 = await page.evaluate(() => document.body.innerText);
+  if (!proverbs1.includes("the proverbs of solomon the son of david, king of israel")) {
+    fail("proverbs 1 gdv text missing");
+  }
+  if (!proverbs1.includes("← psalms 150")) {
+    fail("proverbs 1 missing previous button to psalms 150");
+  }
+
+  await page.goto(BASE + "/#/gdv/proverbs/31", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("proverbs 31"));
+  const proverbs31 = await page.evaluate(() => document.body.innerText);
+  if (!proverbs31.includes("ecclesiastes 1 incoming")) {
+    fail("proverbs 31 missing incoming next button");
   }
 
   await page.click('input[aria-label="search the gdv bible"]');
@@ -132,12 +149,74 @@ try {
     .then(() => true)
     .catch(() => false);
   if (!searched) fail("search returned no hits");
+  const canonHits = await page.evaluate(() => document.body.innerText);
+  if (canonHits.includes("1 enoch") || canonHits.includes("book of giants")) {
+    fail("canon search mixed in outer scrolls");
+  }
+
+  await page.goto(BASE + "/#/outer-scrolls", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("The Outer Scrolls"));
+  const outerHome = await page.evaluate(() => document.body.innerText);
+  for (const needle of [
+    "Historical & Deuterocanonical — background reading & historical context, not equal Scripture.",
+    "Dead Sea Scrolls & Second Temple",
+    "OT Apocrypha / Deuterocanon",
+    "Early Church / Apostolic Fathers",
+    "1 enoch",
+    "the book of giants",
+    "light the cave lamp",
+  ]) {
+    if (!outerHome.includes(needle)) fail("outer scrolls home missing: " + needle);
+  }
+  if (outerHome.includes("659 / 1,189 chapters") && outerHome.includes("currently covers genesis 1 through proverbs 31")) {
+    fail("outer scrolls page mixed in the canon coverage banner");
+  }
+
+  await page.goto(BASE + "/#/outer-scrolls/1-enoch/1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("1 enoch 1"));
+  const enoch1 = await page.evaluate(() => document.body.innerText);
+  if (!enoch1.includes("here be the words of enoch's blessing")) {
+    fail("1 enoch 1 gdv text missing");
+  }
+
+  await page.goto(BASE + "/#/outer-scrolls/book-of-giants/1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("the book of giants 1"));
+  const giants1 = await page.evaluate(() => document.body.innerText);
+  if (!giants1.includes("[...] the watchers defiled themselves [...]")) {
+    fail("book of giants 1 lacuna text missing");
+  }
+
+  await page.click('input[aria-label="search the outer scrolls"]');
+  await page.type('input[aria-label="search the outer scrolls"]', "watchers");
+  const outerButtons = await page.$$("button");
+  for (const b of outerButtons) {
+    const label = await b.evaluate((el) => el.textContent || "");
+    if (label.trim() === "search") {
+      await b.click();
+      break;
+    }
+  }
+  const outerSearched = await page
+    .waitForSelector(".outer-hit", { timeout: 20000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!outerSearched) fail("outer scrolls search returned no hits");
+  const outerHitText = await page.evaluate(() => document.body.innerText);
+  if (outerHitText.includes("genesis 1:") || outerHitText.includes("proverbs 1:")) {
+    fail("outer scrolls search mixed in canon hits");
+  }
 
   await page.setViewport({ width: 390, height: 844 });
   await page.goto(BASE + "/#/lore", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.innerText.includes("the lore bible"));
   const mobileText = await page.evaluate(() => document.body.innerText);
   if (!mobileText.includes("the gdv bible")) fail("mobile section switcher missing");
+  if (!mobileText.includes("the outer scrolls")) fail("mobile outer scrolls tab missing");
+
+  await page.goto(BASE + "/#/outer-scrolls/1-enoch/1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("1 enoch 1"));
+  const mobileOuter = await page.evaluate(() => document.body.innerText);
+  if (!mobileOuter.includes("The Outer Scrolls")) fail("mobile outer scrolls banner missing");
 
   await page.goto(BASE + "/#/gdv/genesis/1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.innerText.includes("genesis 1"));

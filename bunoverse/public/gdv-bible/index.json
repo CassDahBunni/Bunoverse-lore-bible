@@ -1,16 +1,16 @@
 {
   "title": "the gdv bible",
-  "coverage": "genesis 1 through psalms 150",
-  "chapterCount": 628,
+  "coverage": "genesis 1 through proverbs 31",
+  "chapterCount": 659,
   "first": {
     "book": "genesis",
     "ch": 1
   },
   "last": {
-    "book": "psalms",
-    "ch": 150
+    "book": "proverbs",
+    "ch": 31
   },
-  "incoming": "proverbs 1 through revelation",
+  "incoming": "ecclesiastes 1 through revelation",
   "books": [
     {
       "book": "genesis",
@@ -772,6 +772,44 @@
         150
       ],
       "file": "psalms.json"
+    },
+    {
+      "book": "proverbs",
+      "slug": "proverbs",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "file": "proverbs.json"
     }
   ]
 }

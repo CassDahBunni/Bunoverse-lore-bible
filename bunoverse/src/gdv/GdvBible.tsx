@@ -44,6 +44,9 @@ const BOOK_ALIAS: Record<string, string> = {
   est: "esther",
   psalm: "psalms",
   ps: "psalms",
+  prov: "proverbs",
+  prv: "proverbs",
+  pr: "proverbs",
 };
 
 function resolveBook(index: IndexFile, raw: string): BookMeta | undefined {
@@ -148,7 +151,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
         openChapter(found.slug, Number(m[2]));
         return;
       }
-      setJumpError("couldn't find that chapter. try genesis 1, 1 sam 5, or psalms 150");
+      setJumpError("couldn't find that chapter. try genesis 1, 1 sam 5, or proverbs 31");
       return;
     }
     const bookOnly = resolveBook(index, q);
@@ -220,7 +223,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
     <div className="gdv-wrap">
       <div className="gdv-banner">
         <strong>the gdv bible</strong>
-        currently covers {index.coverage} ({index.chapterCount} chapters, with {index.incoming} incoming).
+        currently covers {index.coverage} ({index.chapterCount} / 1,189 chapters, with {index.incoming} incoming).
         kjv base, line by line, text only. pick a book, then a chapter.
       </div>
 
@@ -232,7 +235,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
             onKeyDown={(e) => {
               if (e.key === "Enter") onJump();
             }}
-            placeholder="jump: genesis 1 or psalms 150"
+            placeholder="jump: genesis 1 or proverbs 31"
             aria-label="jump to book and chapter"
           />
           <button type="button" onClick={onJump}>jump</button>
@@ -253,7 +256,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
       {searched && !searching && (
         <div className="gdv-panel">
           <div className="gdv-status">
-            {hits.length === 0 ? "no hits in genesis 1 through psalms 150" : `${hits.length} hit${hits.length === 1 ? "" : "s"} (first 40)`}
+            {hits.length === 0 ? "no hits in genesis 1 through proverbs 31" : `${hits.length} hit${hits.length === 1 ? "" : "s"} (first 40)`}
           </div>
           {hits.map((h) => (
             <button
@@ -305,7 +308,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
           {prev ? `← ${prev.book} ${prev.ch}` : "← start"}
         </button>
         <button type="button" disabled={!next} onClick={() => next && openChapter(next.slug, next.ch)}>
-          {next ? `${next.book} ${next.ch} →` : "proverbs 1 incoming →"}
+          {next ? `${next.book} ${next.ch} →` : "ecclesiastes 1 incoming →"}
         </button>
       </div>
 
@@ -334,7 +337,7 @@ export function GdvBible({ route }: { route: Extract<Route, { section: "gdv" }> 
           {prev ? `← ${prev.book} ${prev.ch}` : "← start"}
         </button>
         <button type="button" disabled={!next} onClick={() => next && openChapter(next.slug, next.ch)}>
-          {next ? `${next.book} ${next.ch} →` : "proverbs 1 incoming →"}
+          {next ? `${next.book} ${next.ch} →` : "ecclesiastes 1 incoming →"}
         </button>
       </div>
     </div>

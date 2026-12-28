@@ -1,0 +1,6 @@
+
+  { book: "1-enoch", section: "outer-scrolls", ch: 34, by: "written by daily-verse", verses: [
+    [1, "And from thence I went towards the north to the ends of the earth, and there I saw a great and glorious device at the ends of the whole earth.", "and from there i went toward the north, to the ends of the earth, and there i saw a great and glorious device at the ends of the whole earth, a contraption even the fork union could not explain.", "chapters 34–36 tour the portals of the winds."],
+    [2, "And here I saw three portals of heaven open in the heaven: through each of them proceed north winds: when they blow there is cold, hail, frost, snow, dew, and rain.", "and here i saw three portals of heaven open in the heaven; through each of them north winds come out, and when they blow there is cold, hail, frost, snow, dew, and rain, and the mold bun requests a scarf.", ""],
+    [3, "And out of one portal they blow for good: but when they blow through the other two portals, †it is with violence and affliction on the earth, and they blow with violence.†", "and out of one portal they blow for good; but when they blow through the other two portals, it is with violence and harm on the earth, and they blow violently: one nice door and two rude ones.", ""],
+  ] },

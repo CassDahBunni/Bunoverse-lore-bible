@@ -1,7 +1,10 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { LoreBible } from "./lore/LoreBible";
 import { GdvBible } from "./gdv/GdvBible";
-import { gdvHref, loreHref, parseHash, type Route } from "./route";
+import { gdvHref, loreHref, outerHref, parseHash, type Route } from "./route";
+
+// outer scrolls stay in their own chunk so the lore page and canon reader stay snappy
+const OuterScrolls = lazy(() => import("./outer/OuterScrolls").then((mod) => ({ default: mod.OuterScrolls })));
 
 const BOOKMARK_KEY = "pip-bookmark";
 
@@ -42,15 +45,24 @@ export default function App() {
     } else if (route.section === "lore") {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
-    // gdv chapter scrolling is handled by the reader so a shared chapter link lands on the text
+    // gdv and outer-scroll chapter scrolling is handled by each reader
     document.title =
-      route.section === "gdv" ? "the gdv bible · the bunoverse lore bible" : "the bunoverse lore bible";
+      route.section === "gdv"
+        ? "the gdv bible · the bunoverse lore bible"
+        : route.section === "outer-scrolls"
+          ? "the outer scrolls · the bunoverse lore bible"
+          : "the bunoverse lore bible";
+    // paint the page itself midnight so the outer scrolls do not leave a brown rim or sideways scroll
+    document.documentElement.classList.toggle("is-outer", route.section === "outer-scrolls");
   }, [route]);
 
+  const heading =
+    route.section === "gdv" ? "the gdv bible" : route.section === "outer-scrolls" ? "the outer scrolls" : "the bunoverse lore bible";
+
   return (
-    <div className="site-shell">
+    <div className={route.section === "outer-scrolls" ? "site-shell is-outer" : "site-shell"}>
       <header className="site-switch">
-        <h1>{route.section === "gdv" ? "the gdv bible" : "the bunoverse lore bible"}</h1>
+        <h1>{heading}</h1>
         <nav aria-label="bible sections">
           <a href={loreHref()} aria-current={route.section === "lore" ? "page" : undefined}>
             the lore bible
@@ -58,10 +70,21 @@ export default function App() {
           <a href={gdvHref()} aria-current={route.section === "gdv" ? "page" : undefined}>
             the gdv bible
           </a>
+          <a href={outerHref()} aria-current={route.section === "outer-scrolls" ? "page" : undefined}>
+            the outer scrolls
+          </a>
         </nav>
       </header>
       <main className="site-main">
-        {route.section === "gdv" ? <GdvBible route={route} /> : <LoreBible />}
+        {route.section === "gdv" ? (
+          <GdvBible route={route} />
+        ) : route.section === "outer-scrolls" ? (
+          <Suspense fallback={<div className="outer-banner">unrolling the outer scrolls…</div>}>
+            <OuterScrolls route={route} />
+          </Suspense>
+        ) : (
+          <LoreBible />
+        )}
       </main>
       <div className="pip-bookmark">
         <button

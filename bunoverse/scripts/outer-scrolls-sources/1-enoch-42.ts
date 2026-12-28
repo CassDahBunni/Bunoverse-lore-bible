@@ -1,0 +1,6 @@
+
+  { book: "1-enoch", section: "outer-scrolls", ch: 42, by: "written by daily-verse", verses: [
+    [1, "Wisdom found no place where she might dwell; Then a dwelling-place was assigned her in the heavens.", "wisdom searched for a home and found none; so a home was given to wisdom up in the heavens. even wisdom had to be handed the keys, like a new bun at the halo hutch.", "a short wisdom poem; compare sirach 24, where wisdom seeks a resting place, and john 1:10–11."],
+    [2, "Wisdom went forth to make her dwelling among the children of men, And found no dwelling-place: Wisdom returned to her place, And took her seat among the angels.", "wisdom set out to settle among the children of men but found nowhere to live; so wisdom went back to its own place and sat down among the angels. wisdom came looking for a chair, and the halo hutch couch was already full.", ""],
+    [3, "And unrighteousness went forth from her chambers: Whom she sought not she found, And dwelt with them, As rain in a desert And dew on a thirsty land.", "then unrighteousness stepped out of its chambers, found the very ones it never looked for, and settled among them, like rain on a desert and dew on thirsty ground. the wrong guest always finds a room, like a frog leaf crimer at snack time.", ""],
+  ] },

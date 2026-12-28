@@ -1,0 +1,6 @@
+
+  { book: "1-enoch", section: "outer-scrolls", ch: 66, by: "written by daily-verse", verses: [
+    [1, "And after that he showed me the angels of punishment who are prepared to come and let loose all the powers of the waters which are beneath in the earth in order to bring judgement and destruction on all who [abide and] dwell on the earth.", "after that he showed me the angels of punishment, ready to come and release all the powers of the waters beneath the earth, to bring judgement and destruction on everyone who [stays and] lives on the earth. the flood crew, waiting for the word, patient as the bathrobe duck.", ""],
+    [2, "And the Lord of Spirits gave commandment to the angels who were going forth, that they should not cause the waters to rise but should hold them in check; for those angels were over the powers of the waters.", "the lord of spirits commanded the angels who were going out not to let the waters rise but to hold them back, for those angels were in charge of the waters' powers. hold the waters: patience, even at the edge of the flood, like waiting for cassie's tea to steep.", ""],
+    [3, "And I went away from the presence of Enoch.", "then i left enoch's presence. noah heads off, with plenty to think about, and maybe a cup of tea.", ""],
+  ] },
