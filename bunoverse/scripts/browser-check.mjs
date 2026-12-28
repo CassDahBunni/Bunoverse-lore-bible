@@ -64,6 +64,7 @@ try {
     "the bunoverse lore bible",
     "tod's law is god's law",
     "adults only, start low, never alone, don't mix the bean, binging = chud behavior, kids banned",
+    "2 Corinthians 5:17",
     "Ruth 2:12",
     "John 1:14",
     "open the gdv bible",

@@ -280,13 +280,19 @@ def main() -> None:
     daily_src = daily_from(orig)
     daily_lore = daily_from(lore)
     # the canvas export ends at dec 25; later morning verses are filed on top, newest first
-    if daily_lore[1:] != daily_src:
+    if daily_lore[2:] != daily_src:
         errors.append("daily verses are not verbatim")
-    if len(daily_lore) != 26:
-        errors.append(f"expected 26 daily verses, got {len(daily_lore)}")
+    if len(daily_lore) != 27:
+        errors.append(f"expected 27 daily verses, got {len(daily_lore)}")
     newest = daily_lore[0] if daily_lore else []
+    cor_gdv = "Therefore if any man be in Christ, therefore if any bun be in Christ, yea, even a mold bun still a little damp from the halo hutch basement, he is a new creature: behold, he is a new creature: not a new glorb, not the globdish with a fresh label stuck upon it, but verily new, and the spore mother poureth him a fresh cup of tea to mark the occasion; old things are passed away; the old things are passed away: the fork union's 2026 grievance binder goeth into the museum case marked \"passed away,\" and the frog's leaf crimes are stamped FORGIVEN (he is confused about it, and holdeth the leaf anyway); behold, all things are become new. behold, all things are become new: the cuni jar is relabeled, the heroic spoon is polished upon a velvet pedestal, and the bathrobe duck weareth a brand-new robe with the tag still on, which he showeth unto everyone."
+    if len(newest) < 12 or newest[0] != "2026-12-28" or newest[1] != "2 Corinthians 5:17" or newest[2] != cor_gdv:
+        errors.append("dec 28 2 corinthians 5:17 daily verse is missing or not verbatim")
+    if len(newest) > 11 and "his mushroom mug" not in newest[11]:
+        errors.append("dec 28 art caption is missing his mushroom mug")
+    ruth = daily_lore[1] if len(daily_lore) > 1 else []
     ruth_gdv = "The LORD recompense thy work, behold, the LORD recompenseth thy gleaning shift at the halo hutch, even every stray cuni gathered after the fork union walked off the field, and a full reward be given thee of the LORD God of Israel, and a full wage—cuni supply 100%, no deductions—be given thee of the LORD God of Israel, far richer than the mystery globdish nobody talketh about, under whose wings thou art come to trust. under whose mighty wings thou art come to shelter in safety with cassie's tea, the non-glowing glorbs, the mold bun, and the bathrobe duck (while the frog returneth one gleaning leaf to the basket, per tod's law §2.12)."
-    if len(newest) < 3 or newest[0] != "2026-12-26" or newest[1] != "Ruth 2:12" or newest[2] != ruth_gdv:
+    if len(ruth) < 3 or ruth[0] != "2026-12-26" or ruth[1] != "Ruth 2:12" or ruth[2] != ruth_gdv:
         errors.append("dec 26 ruth 2:12 daily verse is missing or not verbatim")
     dates = [row[0] for row in daily_lore]
     if len(dates) != len(set(dates)):
@@ -325,6 +331,7 @@ def main() -> None:
         ("cassie-cuddly-christmas.jpg", (1152, 864)),
         ("reeps-cozy-pfp.jpg", (1024, 1024)),
         ("2026-12-26-ruth-2-12.jpg", (1152, 864)),
+        ("2026-12-28-2-cor-5-17.webp", (864, 1152)),
     ):
         path = ROOT / "public/images" / name
         if not path.exists():
