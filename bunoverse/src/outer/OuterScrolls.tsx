@@ -269,7 +269,7 @@ export function OuterScrolls({ route }: { route: Extract<Route, { section: "oute
         <p className="outer-canon-line">Historical & Deuterocanonical — background reading & historical context, not equal Scripture.</p>
         <p>
           later Gnostic gospels, like Thomas and Judas, are left out so this shelf stays aligned with historic Christianity.
-          these books stay off the 66-book kjv canon and are not counted in the 660 / 1,189 chapters.
+          these books stay off the 66-book kjv canon and are not counted in the 661 / 1,189 chapters.
         </p>
         <div className="outer-lamp">
           <button type="button" onClick={toggleLamp} aria-pressed={lampLit}>

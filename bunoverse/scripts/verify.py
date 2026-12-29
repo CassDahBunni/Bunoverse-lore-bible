@@ -101,13 +101,14 @@ def delivered_job_chapters() -> list[dict]:
         if text.endswith(","):
             text = text[:-1]
         chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
-    ecclesiastes = JOB_SOURCES / "ecclesiastes-1.ts"
-    if not ecclesiastes.exists():
-        raise SystemExit(f"missing delivered chapter {ecclesiastes}")
-    text = ecclesiastes.read_text(encoding="utf-8").strip()
-    if text.endswith(","):
-        text = text[:-1]
-    chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
+    for name in ("ecclesiastes-1.ts", "ecclesiastes-2.ts"):
+        ecclesiastes = JOB_SOURCES / name
+        if not ecclesiastes.exists():
+            raise SystemExit(f"missing delivered chapter {ecclesiastes}")
+        text = ecclesiastes.read_text(encoding="utf-8").strip()
+        if text.endswith(","):
+            text = text[:-1]
+        chapters.append(eval_js("ch", "const ch = " + text + ";\n"))
     return chapters
 
 
@@ -214,8 +215,8 @@ def main() -> None:
         raise SystemExit("canvas export is missing numbers 1")
     js_chs = json_chapters()
 
-    if len(src_chs) != 660:
-        errors.append(f"expected 660 source chapters, got {len(src_chs)}")
+    if len(src_chs) != 661:
+        errors.append(f"expected 661 source chapters, got {len(src_chs)}")
     if len(src_chs) != len(js_chs):
         errors.append(f"chapter count source {len(src_chs)} json {len(js_chs)}")
 
@@ -264,13 +265,13 @@ def main() -> None:
         errors.append(f"psalms 42–150 should have 1845 verses, got {rest_verses}")
     if proverb_verses != 915:
         errors.append(f"proverbs 1–31 should have 915 verses, got {proverb_verses}")
-    if ecclesiastes_verses != 18:
-        errors.append(f"ecclesiastes 1 should have 18 verses, got {ecclesiastes_verses}")
+    if ecclesiastes_verses != 44:
+        errors.append(f"ecclesiastes 1–2 should have 44 verses, got {ecclesiastes_verses}")
 
     if src_chs[0]["book"] != "genesis" or src_chs[0]["ch"] != 1:
         errors.append("first chapter is not genesis 1")
-    if src_chs[-1]["book"] != "ecclesiastes" or src_chs[-1]["ch"] != 1:
-        errors.append("last chapter is not ecclesiastes 1")
+    if src_chs[-1]["book"] != "ecclesiastes" or src_chs[-1]["ch"] != 2:
+        errors.append("last chapter is not ecclesiastes 2")
     psalm1 = next((c for c in src_chs if c["book"] == "psalms" and c["ch"] == 1), None)
     if not psalm1 or len(psalm1["verses"]) != 6:
         errors.append("psalms 1 should have 6 verses")
@@ -348,18 +349,18 @@ def main() -> None:
     index = json.loads((ROOT / "public/gdv-bible/index.json").read_text(encoding="utf-8"))
     if index["chapterCount"] != len(src_chs):
         errors.append("index chapterCount mismatch")
-    if index.get("coverage") != "genesis 1 through ecclesiastes 1":
-        errors.append("index coverage is not genesis 1 through ecclesiastes 1")
-    if index.get("incoming") != "ecclesiastes 2 through revelation":
-        errors.append("index incoming is not ecclesiastes 2 through revelation")
-    if index.get("last") != {"book": "ecclesiastes", "ch": 1}:
-        errors.append("index last chapter is not ecclesiastes 1")
+    if index.get("coverage") != "genesis 1 through ecclesiastes 2":
+        errors.append("index coverage is not genesis 1 through ecclesiastes 2")
+    if index.get("incoming") != "ecclesiastes 3 through revelation":
+        errors.append("index incoming is not ecclesiastes 3 through revelation")
+    if index.get("last") != {"book": "ecclesiastes", "ch": 2}:
+        errors.append("index last chapter is not ecclesiastes 2")
     proverb_meta = next((b for b in index["books"] if b["slug"] == "proverbs"), None)
     if not proverb_meta or proverb_meta["chapters"] != list(range(1, 32)):
         errors.append("index proverbs chapters are not 1 through 31")
     eccl_meta = next((b for b in index["books"] if b["slug"] == "ecclesiastes"), None)
-    if not eccl_meta or eccl_meta["chapters"] != [1]:
-        errors.append("index ecclesiastes chapters are not just chapter 1")
+    if not eccl_meta or eccl_meta["chapters"] != [1, 2]:
+        errors.append("index ecclesiastes chapters are not 1 through 2")
     if index["books"][-1]["slug"] != "ecclesiastes":
         errors.append("ecclesiastes is not the last canon book")
     job_meta = next((b for b in index["books"] if b["slug"] == "job"), None)
@@ -371,9 +372,9 @@ def main() -> None:
 
     verify_outer_scrolls(errors)
 
-    lore_range = "genesis 1 through ecclesiastes 1"
+    lore_range = "genesis 1 through ecclesiastes 2"
     if lore_range not in lore:
-        errors.append("lore gdv range is not genesis 1 through ecclesiastes 1")
+        errors.append("lore gdv range is not genesis 1 through ecclesiastes 2")
     if "the outer scrolls" not in (ROOT / "src/App.tsx").read_text(encoding="utf-8"):
         errors.append("outer scrolls nav tab missing")
 
@@ -384,7 +385,7 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–ecclesiastes 1, "
+        f"VERIFY OK: {len(src_chs)} gdv chapters genesis 1–ecclesiastes 2, "
         f"{len(daily_lore)} daily verses, outer scrolls kept separate, zero duplicates, zero missing verses"
     )
 

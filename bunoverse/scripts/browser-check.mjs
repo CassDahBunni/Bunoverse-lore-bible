@@ -98,13 +98,13 @@ try {
   await page.waitForFunction(() => document.body.innerText.includes("in the beginning, before the hutch"));
 
   const gdvText = await page.evaluate(() => document.body.innerText);
-  if (!gdvText.includes("ecclesiastes 2 through revelation")) {
+  if (!gdvText.includes("ecclesiastes 3 through revelation")) {
     fail("gdv status banner missing incoming note");
   }
-  if (!gdvText.includes("660 / 1,189 chapters")) {
+  if (!gdvText.includes("661 / 1,189 chapters")) {
     fail("gdv status banner missing chapter count");
   }
-  if (!gdvText.includes("genesis 1 through ecclesiastes 1")) {
+  if (!gdvText.includes("genesis 1 through ecclesiastes 2")) {
     fail("gdv status banner missing coverage range");
   }
 
@@ -147,8 +147,27 @@ try {
   if (!ecclesiastes1.includes("← proverbs 31")) {
     fail("ecclesiastes 1 missing previous button to proverbs 31");
   }
-  if (!ecclesiastes1.includes("ecclesiastes 2 incoming")) {
-    fail("ecclesiastes 1 missing incoming next button");
+  if (!ecclesiastes1.includes("ecclesiastes 2 →")) {
+    fail("ecclesiastes 1 missing next button to ecclesiastes 2");
+  }
+
+  await page.goto(BASE + "/#/gdv/ecclesiastes/2", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.innerText.includes("ecclesiastes 2"));
+  const ecclesiastes2 = await page.evaluate(() => document.body.innerText);
+  if (!ecclesiastes2.includes("i said in mine heart, go to now, i will prove thee with mirth")) {
+    fail("ecclesiastes 2 gdv text missing");
+  }
+  if (!ecclesiastes2.includes("the cuni supply % rose to 100")) {
+    fail("ecclesiastes 2 cuni line missing");
+  }
+  if (!ecclesiastes2.includes("a warm bowl of cuni and cassie's tea")) {
+    fail("ecclesiastes 2 second cuni line missing");
+  }
+  if (!ecclesiastes2.includes("← ecclesiastes 1")) {
+    fail("ecclesiastes 2 missing previous button to ecclesiastes 1");
+  }
+  if (!ecclesiastes2.includes("ecclesiastes 3 incoming")) {
+    fail("ecclesiastes 2 missing incoming next button");
   }
 
   await page.click('input[aria-label="search the gdv bible"]');
@@ -185,7 +204,7 @@ try {
   ]) {
     if (!outerHome.includes(needle)) fail("outer scrolls home missing: " + needle);
   }
-  if (outerHome.includes("currently covers genesis 1 through ecclesiastes 1")) {
+  if (outerHome.includes("currently covers genesis 1 through ecclesiastes 2")) {
     fail("outer scrolls page mixed in the canon coverage banner");
   }
 

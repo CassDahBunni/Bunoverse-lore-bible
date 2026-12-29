@@ -1,16 +1,16 @@
 {
   "title": "the gdv bible",
-  "coverage": "genesis 1 through ecclesiastes 1",
-  "chapterCount": 660,
+  "coverage": "genesis 1 through ecclesiastes 2",
+  "chapterCount": 661,
   "first": {
     "book": "genesis",
     "ch": 1
   },
   "last": {
     "book": "ecclesiastes",
-    "ch": 1
+    "ch": 2
   },
-  "incoming": "ecclesiastes 2 through revelation",
+  "incoming": "ecclesiastes 3 through revelation",
   "books": [
     {
       "book": "genesis",
@@ -815,7 +815,8 @@
       "book": "ecclesiastes",
       "slug": "ecclesiastes",
       "chapters": [
-        1
+        1,
+        2
       ],
       "file": "ecclesiastes.json"
     }
